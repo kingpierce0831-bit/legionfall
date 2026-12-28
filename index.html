@@ -54,6 +54,25 @@ button:active{transform:translateY(1px)}button.active,#types button.active,#tabs
 #village section:first-child{position:sticky;top:-12px;background:#101d21;z-index:1;padding:5px 0}
 #village #labor{font-size:11px}#harvestTime{font-size:11px}
 #village #ledger small{font-size:11px}
+/* Crown & Timber */
+html{background:#0a1316}body{background:radial-gradient(ellipse at 35% 0%,#193337,transparent 65%),#0b1418;color:#e8eadf}
+header strong{font:900 21px Georgia;letter-spacing:2.4px;color:#fff2d3}
+header strong i{color:#f4bb67}
+#wave,#gold{font-size:12px;border:1px solid #405154;padding:5px 9px;border-radius:20px;background:#101e23}
+#bar{height:5px;border-radius:4px;background:#c46449}#fill{background:linear-gradient(90deg,#318aa5,#7ce7db)}
+#report{font-size:12px;text-align:center;color:#ead6ad}
+article{border:1px solid #b59962;box-shadow:0 0 0 3px #0c1619,0 0 0 4px #6a593b,0 12px 25px #0005;margin-top:8px;margin-bottom:10px}
+button,#abilities button,#tabs button,#tabs #town{background:linear-gradient(#25393e,#15262a);box-shadow:inset 0 1px #fff1,0 2px 3px #0002;border-color:#394f50;border-radius:8px}
+button:hover:not(:disabled){border-color:#c89650}
+#go{background:linear-gradient(#ffe4a2,#dda754 78%,#b68239);box-shadow:inset 0 0 0 2px #ffde8d88,0 3px 10px #0004}
+#tabs button.active,#types button.active,#abilities button.active{background:linear-gradient(#624928,#3e2d1d);border-color:#ebb661;color:#ffdb95}
+#abilities button{border-top:2px solid var(--a);color:var(--a)}
+#arc{--a:#95caff}#ice{--a:#86f6ef}#heal{--a:#9fe79d}#shield{--a:#c7afff}#fix{--a:#ffd088}
+#end{background:radial-gradient(#101f25f5,#071016ca);padding:15px;text-align:center}
+#next{background:#eac17a;color:#1a1b16;padding:10px 24px}
+#title{margin:5px 0}#loot{line-height:1.55}
+@media(min-width:950px){body>div{margin-top:38px;background:#101f22;border:1px solid #354749;border-radius:16px;padding:15px;align-self:start}}
+@media(max-width:370px){header strong{font-size:16px}#wave,#gold{padding:4px;font-size:11px}}
 </style>
 <main><header><strong><svg id=crest viewBox="0 0 30 36"><path fill="#936332" stroke="#ffda88" d="M2 4L15 1 28 4V20Q27 27 15 35 3 27 2 20Z"/><path fill="#162b38" d="M5 6L15 4 25 6V19Q24 26 15 31 6 26 5 19Z"/><path fill="#ffdf95" d="M14 7h2v9h6v3h-6v8h-2v-8H8v-3h6Z"/></svg>LEGION<i>FALL</i></strong><span id=wave></span><b id=gold></b></header>
 <section><i id=allies></i><span id=phase></span><span id=foes style="color:#ff867e"></span></section><div id=bar><div id=fill></div></div>
@@ -71,7 +90,7 @@ button:active{transform:translateY(1px)}button.active,#types button.active,#tabs
 <details><summary>How production and expansion work</summary><p>The keep houses four people. Cottages add two beds per level. With a free bed and 15 food after meals, one settler joins per harvest and uses 5 food. Every two residents need 1 food, rounded up. A shortage halves wood and stone from workplaces until everyone eats again.</p><p>Tap a building and use − or + to change its crew. Each level opens one worker slot. The first worker runs the building, each extra worker adds 50% of its base output. The ledger shows the next net change after meals and arrivals. Harvest every minute and after battles, with up to 15 minutes of catch-up. Provinces add production. Rations cost 15 food per battle for +20% troop health. Each district adds 30 army supply for this kingdom. Train upgrades survive defeat. You keep the last producer of each resource.</p></details></dialog>
 <section><span id=supply></span><i id=tip></i><button id=fillSupply>Fill ranks</button></section>
 <button id=muster style="width:100%;margin-top:6px" hidden>Move formation to frontier ↑</button><nav id=types></nav><p id=desc></p><nav><button id=auto>Auto deploy</button><button id=mass>Militia</button><button id=clear>Clear</button><button id=order>Advance</button></nav>
-<p><b>Legionfall 0.11 • Stormfront</b> · Tap Routes once for approach paths, twice for movement costs, and again to clear. Zoom in for numbers. Green tiles cost less to reach Oakhold. Red includes long detours or a forced breach. Arc jumps between up to ten visible enemies with a clear path. It recharges in 19 seconds.</p>
+<p><b>Legionfall 0.12 • Crown &amp; Timber</b> · Tap Routes once for approach paths, twice for movement costs, and again to clear. Zoom in for numbers. Green tiles cost less to reach Oakhold. Red includes long detours or a forced breach. Arc jumps between up to ten visible enemies with a clear path. It recharges in 19 seconds.</p>
 <p><b>Scouting</b> • Riders detect hidden units at 410 range. Towers see farther and detect hidden enemies within 260. Regular troops detect them within 105. Fog hides units, not terrain. Blue rivers block movement. Use Bridge tools on Frostwater or Golden Delta to add a crossing or demolish an existing one. Light stone fords remain passable at reduced speed.</p><p><b>Ambush</b> • Cycle Advance to Ambush. Woodland troops wait for Spring ambush or close contact. Green marks mean concealed, orange means detected. Stationary troops hide after 2s in woods. Attacking reveals them for 4s. Striking from concealment adds 60% damage for 3s. Deploy riders in open terrain as scouts or in the woods as ambush cavalry. Uphill movement costs stamina and slows tired battalions. Cliffs and thick woods block sight and shots.</p><p>Towers fire at up to four targets inside the range circle. Leave three sections between towers. Tap Routes to preview eight possible paths. Yellow bars mark an active ambush bonus. Red dots show where your walls force a breach. Defend Oakhold from every direction. Walls block both armies under every order. Leave gaps for sorties. Each round, a palisade section costs 1 wood, stone costs 1 stone, and towers cost 2 wood and 1 stone. Paid sections recover. Unfunded sections collapse, and destroyed ones need rebuilding. Three wins add land on every side. Drag inside the dashed border to deploy. Pinch or use + to zoom. Pan to scout, tap the zoom level to reset. Each battalion represents 48 soldiers.</p><p id=terrain></p><p>Woods reduce arrow damage by 55% for both armies and slow movement by 20%. Gold ridges add 200 sight and increase ranged damage and range by 25%.</p><hr><section>Army upgrades <small>Permanent on this device</small></section><div id=logistics role=status></div><nav id=shop></nav><section>War academy <small>5 ranks per skill</small></section><div id=academy></div><button id=reset>Reset campaign</button></div>
 <p id=help hidden>Tap Arc, Meteor or Frost, then tap a target. Arc jumps to up to 10 visible enemies. Frost slows enemies for 7s. Mend heals 35% across your army. Ward halves incoming damage for 6s. Repair restores 30 Oakhold health. Rally gives +60% attack for 5s.</p><p id=warning></p></div>
 <script>
@@ -699,14 +718,20 @@ function riverArt(Y,size){
  let y=river.line[x]*50-100
  if(y>Y+size||y+250<Y)continue
  let kind=water(river.line[x]*N+x),X=x*50
- g.fillStyle=kind===2?'#70b6ac':'#23627a';g.fillRect(X,y,51,250)
+ g.fillStyle='#594a38';g.fillRect(X,y-6,51,262)
+ g.fillStyle=kind===2?'#70b6ac':'#3296a4';g.fillRect(X,y,51,250)
+ if(kind!==2){
+ g.fillStyle='#227c91';g.fillRect(X,y+24,51,202)
+ g.fillStyle='#205e7e';g.fillRect(X,y+48+Math.sin(x)*9,51,150)
+ }
  g.fillStyle='#74c6c585';g.fillRect(X,y,51,10);g.fillRect(X,y+240,51,10)
  for(let j=0;j<7;j++){
- g.fillStyle=kind===2?'#e3d5a4':'#a8e1ee70';g.fillRect(X+5+(x*31+j*19)%19,y+18+j*34,18,kind===2?12:4)}
+ g.fillStyle=kind===2?'#e3d5a4':'#a8e1ee70';g.fillRect(X+5+(x*31+j*13+(mode===1?t*17:0))%25,y+18+j*34,18,kind===2?12:4)}
  if(kind===1){
  g.fillStyle='#371f13';g.fillRect(X,y-8,50,266)
  for(let j=0;j<15;j++){g.fillStyle=j%2?'#e3ae68':'#c18a50';g.fillRect(X+3,y-5+j*17,44,15)}
- for(let j of [0,45]){g.fillStyle='#57351e';g.fillRect(X+j,y-6,5,262)}
+ for(let j of [0,45]){g.fillStyle='#57351e';g.fillRect(X+j,y-6,5,262)
+ for(let k=0;k<5;k++){disc(g,X+j+2,y+61*k,7,'#33221a');disc(g,X+j,y+61*k-3,5,'#ffdc88')}}
  }
  }
  }
@@ -757,7 +782,7 @@ function visible(a){
 }
 function fog(X,Y,size){
  if(mode===2)return
- g.fillStyle='#0b1428a8'
+ g.fillStyle='#0b1c357e'
  for(let y=Math.max(north/50,Math.floor(Y/50));y<=Math.min(N-1,Math.floor((Y+size)/50));y++){
  let start=-1
  for(let x=0;x<=N;x++){
@@ -1191,6 +1216,31 @@ function cover(a){
 }
 function zone(x,y){let i=Math.floor(x/3000),j=Math.floor(y/3000);return Math.abs(i)*101+Math.abs(j)*7+(i<0?2:0)+(j<0?3:0)}
 let built=''
+function poly(q,color,...v){
+ q.fillStyle=color;q.beginPath();q.moveTo(v[0],v[1])
+ for(let i=2;i<v.length;i+=2)q.lineTo(v[i],v[i+1])
+ q.closePath();q.fill()
+}
+function disc(q,x,y,r,color){q.fillStyle=color;q.beginPath();q.arc(x,y,r,0,7);q.fill()}
+function roof(x,y,r,blue){
+ disc(g,x+4,y+6,r+2,'#231d20a6')
+ let palette=blue?['#143b57','#256587','#50a3b7','#9ad6cd']:['#673329','#a14c32','#cb653c','#efa350']
+ for(let i=0;i<8;i++){
+ let a=i*Math.PI/4,b=a+Math.PI/4
+ poly(g,palette[[1,0,1,2,3,2,2,1][i]],x,y-r*.38,x+r*Math.cos(a),y+r*Math.sin(a),x+r*Math.cos(b),y+r*Math.sin(b))
+ }
+ disc(g,x,y-r*.38,r*.13,'#ffce73')
+}
+function mountain(q,x,y,id){
+ let variant=(id%5)*2
+ let snow=biome===1,canyon=biome===2
+ q.fillStyle=canyon?'#603d30':'#403e39';q.fillRect(x,y,51,51)
+ poly(q,'#201b195e',x,y+42,x+46,y+20,x+65,y+60,x+14,y+63)
+ poly(q,canyon?'#a55838':'#706c61',x,y+42,x+4,y+6,x+36,y-9,x+50,y+18,x+47,y+43,x+24,y+51)
+ poly(q,canyon?'#d7874f':'#999589',x+1,y+32,x+4,y+5,x+36,y-9,x+25,y+19,x+15,y+40)
+ poly(q,snow?'#d8eff6':canyon?'#f3b165':'#c7b999',x+3,y+9,x+20,y-5,x+36,y-9,x+43,y+6,x+21,y+12+variant)
+ poly(q,'#20192350',x+28,y+24,x+47,y+9,x+42,y+38,x+22,y+49)
+}
 function landscape(){
  $('terrain').textContent=maps[regionKind(0)][1]
  if(built!==s.seed+'-'+s.map){built=s.seed+'-'+s.map;chunks.clear();ground.clear()}
@@ -1204,9 +1254,9 @@ function generate(index){
  function rng(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
  const box=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
  const oval=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,w,h,0,0,7);ctx.fill()}
- const p=[['#456746','#253f33','#1a362d','#358354','#7caf65','#8e805c'],['#98afaf','#648886','#1f4654','#36707d','#ebf7ff','#a6a49b'],['#a96845','#78472e','#434036','#53653c','#b2a651','#da9761'],['#887b39','#644928','#713b1f','#c46927','#ffb63c','#b59156']][biome]
+ const p=[['#739555','#385e39','#123f38','#267351','#a2ca69','#c19e66'],['#c3d8da','#739597','#214958','#487887','#f0fcff','#b6a993'],['#ba6941','#88492e','#473e30','#5b713a','#c2b655','#e4a15c'],['#b19b44','#77462b','#83371e','#da7027','#ffd266','#ddb979']][biome]
  let shift=rng()*450-225,phase=rng()*6.28;let forests=Array.from({length:[55,31,16,44][biome]},()=>[rng()*3000,160+rng()*2440,85+rng()*165])
- let trees=[]
+ let trees=[],stones=[]
  for(let j=0;j<150;j++)for(let i=0;i<150;i++){
  let x=i*20,y=j*20,v=0,road=Math.abs(x-1500-160*Math.sin(y*Math.PI/750))<90
  let river=false,bridge=false
@@ -1224,22 +1274,46 @@ function generate(index){
  box(x+rng()*14,y+rng()*14,v===2?14:5,2,v===2?'#88d5ea99':'#f5dd9e44')
  if(v===3&&rng()<.24)box(x,y,15,4,'#77522f')
  if(v===1&&rng()<.32)trees.push([x+rng()*18,y+rng()*18])
- if(!v&&!road&&rng()<.022){oval(x,y,11,6,'#29272266');oval(x-3,y-3,8,5,'#a6a391')}
+ if(!v&&!road&&rng()<.022){stones.push([x,y])}
  }}
- for(let [x,y] of trees){
- oval(x+5,y+4,20,9,'#0d191974');box(x-3,y-16,6,20,'#593722')
- for(let i=0;i<3;i++){let w=20-i*4
- if(biome<2){ctx.fillStyle=p[2+i];ctx.beginPath();ctx.moveTo(x-w,y-6-i*12);ctx.lineTo(x,y-34-i*10);ctx.lineTo(x+w,y-6-i*12);ctx.fill()}
- else oval(x-i*2,y-16-i*8,w,w*.8,p[2+i])}
- }
+ // Decorative work uses an independent sequence after the cover grid is complete.
  texture(ctx,rng)
+ for(let [x,y] of stones){
+ oval(x+4,y+3,12,6,'#29272255')
+ if(rng()<.6){
+ poly(ctx,'#696654',x-10,y,x-6,y-9,x+5,y-11,x+11,y,x+5,y+4)
+ poly(ctx,'#c5bc9b',x-10,y,x-6,y-9,x+5,y-11,x+2,y-4)
+ }else for(let k=0;k<6;k++){let a=x+rng()*30-15,b=y+rng()*20-10;box(a,b,3,9,'#42522b');box(a-1,b,5,4,k%2?'#ffdc67':'#f7efbb')}
+ }
+ for(let [x,y] of trees)oval(x+9,y+4,24,12,'#0d191961')
+ for(let [x,y] of trees){
+ let z=.7+rng()*.65
+ box(x-3,y-16,7,21,'#4d321f')
+ if(biome<2&&rng()<.58){
+ for(let i=0;i<3;i++){
+ let w=(25-5*i)*z,h=y-(6+i*13)*z
+ poly(ctx,p[2],x-w,h,x,h-31*z,x+w,h,x+3,h+6)
+ poly(ctx,p[3],x-w,h-4,x,h-31*z,x+w*.35,h-2,x-5,h+1)
+ poly(ctx,p[4],x-w*.9,h-5,x,h-31*z,x-w*.18,h-12)
+ }
+ }else{
+ oval(x,y-17*z,24*z,22*z,p[2])
+ for(let j=0;j<5;j++){
+ let a=x+Math.cos(j*4)*11*z,b=y-(22+Math.sin(j*4)*8)*z
+ oval(a,b,14*z,13*z,p[3]);oval(a-4,b-6,9*z,6*z,p[4])
+ }
+ oval(x+4,y-15*z,17*z,11*z,'#192e282e')
+ }
+ }
  if(chunks.size>=9){let first=chunks.keys().next().value;chunks.get(first).width=0;chunks.delete(first)}
  chunks.set(index,bg);ground.set(index,tiles);return bg
 }
 function citadel(){
  g.save();g.translate(C,C)
  function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
- box(-204,-204,408,408,'#2a241e');box(-173,-173,346,346,'#b99768')
+ box(-194,-187,415,410,'#241d1766');box(-204,-204,408,408,'#383533');box(-173,-173,346,346,'#8ba45e')
+ for(let i of [-80,0,80]){box(i-13,-165,26,330,'#d0b17b');box(-165,i-13,330,26,'#d0b17b')}
+ for(let i=0;i<56;i++)box(-89+i*71%18,-150+i*47%300,5,3,'#89674766')
  for(let k=0;k<4;k++){
  for(let j=-190;j<190;j+=38){
  box(j,-200,35,35,'#90908b');box(j,-202,29,13,'#e3d5b1')
@@ -1261,14 +1335,27 @@ function citadel(){
  box(x-3,y,50,27,roof);box(x-3,y,50,8,'#ffffff4d');box(x-3,y+22,50,6,'#221d2366')
  for(let j=0;j<=Math.floor(v/10);j++)box(x+4+j*8,y+12,5,6,'#ffdf88')
  }
- else box(x,y,39,42,'#788647')
+ else{
+ box(x,y,39,42,'#668846')
+ for(let k=0;k<4;k++)box(x+3+k*9,y+3,5,36,'#9bb257')
+ }
  }
  for(let i=0;i<Math.min(32,s.realm.people.length);i++){
  let u=(i*157+(mode?t:0)*(23+i%7))%640
  let x=Math.max(-80,Math.min(80,Math.abs(u-320)-160)),y=Math.max(-80,Math.min(80,Math.abs((u+160)%640-320)-160))
  box(x-6,y,14,9,'#694e39');box(x-6,y-6,12,11,s.realm.people[i].job<0?'#e8c073':'#346399');box(x-4,y-11,8,8,'#ffe2bd')
  }
- box(-55,-55,110,110,'#394452');box(-48,-48,96,96,'#e7d6ae');box(-34,-37,68,75,'#285986')
+ for(let dx of [-165,165])for(let dy of [-165,165]){
+ disc(g,dx+3,dy+7,41,'#493f37');disc(g,dx,dy,39,'#e0caa4');roof(dx,dy-5,34,true)
+ }
+ box(-52,-49,112,112,'#48362888');box(-55,-55,110,110,'#68533e');box(-51,-51,102,102,'#ebd5ab')
+ box(-12,34,24,21,'#503627')
+ for(let dx of [-42,42])for(let dy of [-42,42])roof(dx,dy,18+2*tier(),true)
+ roof(0,-4,49,true)
+ box(-2,-86,4,67,'#5b351c')
+ let flutter=mode===1?Math.sin(t*4)*5:0
+ poly(g,'#f4b23f',1,-86,47,-83+flutter,36,-71,46,-58+flutter,1,-61)
+ disc(g,0,-87,4,'#fee593')
  g.restore()
 }
 function texture(ctx,rng){
@@ -1276,12 +1363,10 @@ function texture(ctx,rng){
  let x=rng()*3000,y=rng()*3000,r=90+rng()*390,k=ctx.createRadialGradient(x,y,0,x,y,r)
  k.addColorStop(0,i%2?'#ffdc911d':'#17170d26');k.addColorStop(1,'transparent');ctx.fillStyle=k;ctx.fillRect(x-r,y-r,r*2,r*2)
  }
- for(let j=0;j<35000;j++){
+ for(let j=0;j<13000;j++){
  ctx.fillStyle=j%2?'#ffe3a326':'#191c1655';ctx.fillRect(rng()*3000,rng()*3000,2+rng()*5,2+rng()*4)
  }
- let shade=ctx.createLinearGradient(0,0,3000,0)
- for(let [a,b] of [[0,'#100d094d'],[.16,'#00000000'],[.84,'#00000000'],[1,'#100d094d']])shade.addColorStop(a,b)
- ctx.fillStyle=shade;ctx.fillRect(0,0,3000,3000)
+
 }
 const sprites=new Map()
 function sprite(a,n){
@@ -1302,6 +1387,9 @@ function sprite(a,n){
  dot(x-1,y-dir*2,5,5,a.red?'#a5d344':'#b8d7ef')
  dot(x-2,y-dir*3,3,2,a.red?'#d7f487':'#eef4ff')
  q.fillStyle='#282522';q.fillRect(x-4,y+dir*2,8,2)
+ if(a.red){poly(q,'#d3e769',x-4,y-3,x-10,y-7,x-6,y+1);poly(q,'#d3e769',x+4,y-3,x+10,y-7,x+6,y+1)}
+ else{q.fillStyle=col;q.fillRect(x-1,y-8,3,6)}
+ if(a.k===5){dot(x+8,y+dir*8,4,4,'#ae52ff');dot(x+8,y+dir*8,2,2,'#fff0ff')}
  if(a.k===2||!a.k){dot(x-5,y+dir*4,5,4,'#272021');dot(x-5,y+dir*4,4,3,col)}
  q.strokeStyle=a.k===5?'#fc95ff':a.k===1?'#ca873d':'#e5d5ae';q.lineWidth=1.8;q.beginPath();q.moveTo(x+6,y);q.lineTo(x+8,y+dir*(a.k===3?17:8));q.stroke()
  }
@@ -1340,7 +1428,7 @@ function draw(){
  for(let id of rocks){
  let x=atX(id)-25,y=atY(id)-25
  if(x<X-55||x>X+size||y<Y-55||y>Y+size+6)continue
- bg.fillStyle='#453c32';bg.fillRect(x,y,51,51);bg.fillStyle='#88796a';bg.fillRect(x+1,y-4,48,42);bg.fillStyle='#b1a08a';bg.fillRect(x+2,y-5,34,14)
+ mountain(bg,x,y,Math.abs((x-C)*11+(y-C)*17)%13)
  }
  }
  g.drawImage(groundView,X,Y,size,size)
@@ -1357,7 +1445,7 @@ function draw(){
  for(let f of scars){g.fillStyle='#35211560';g.beginPath();g.ellipse(f.x,f.y,f.r*.8,f.r*.68,0,0,7);g.fill()}
  drawWalls()
  let flags=[],counter=0
- if(zoom<2.5){
+ if(zoom<2.5&&size<1950){
  g.fillStyle='#110e09a1';g.beginPath()
  for(let u of mode?units:[...enemy,...s.p]){
  if(u.red&&!visible(u))continue
@@ -1373,9 +1461,15 @@ function draw(){
  if(a.chill>t||a.flash>t||(!a.red&&ward>t)){g.fillStyle=a.chill>t?'#86e9ff99':a.flash>t?'#ffb867bb':'#94aaff55';g.beginPath();g.arc(a.x,a.y,w*.5,0,7);g.fill()}
  let y=a.y+(mode===1?Math.sin(t*12+a.x)*1.7:0)
  if(showRoute===2)g.globalAlpha=.28
- g.drawImage(sprite(a,n),a.x-w/2,y-w/2,w,w)
+ if(w*scale<40&&!a.big){
+ let r=a.red?17:15
+ g.fillStyle=a.red?'#4d1b15':'#122a3c';g.fillRect(a.x-r-2,y-r-2,2*r+4,2*r+4)
+ g.fillStyle=a.red?'#dc5832':'#27749d';g.fillRect(a.x-r,y-r,2*r,2*r)
+ g.fillStyle=a.red?'#c2df59':colors[a.k]
+ for(let j=0;j<3;j++)for(let i=0;i<3;i++)if((j*3+i)*48<n*9)g.fillRect(a.x-r+1+i*r*.67,y-r+1+j*r*.67,r*.49,r*.46)
+ }else g.drawImage(sprite(a,n),a.x-w/2,y-w/2,w,w)
  if(showRoute===2){g.globalAlpha=1;continue}
- if(a.scout||a.big||(++counter%38===0&&!mode))flags.push(a)
+ if(a.scout||a.big||(++counter%42===0&&!mode))flags.push(a)
  if(!a.red&&a.hidden){g.fillStyle=visible(a)?'#ff942f':'#7bff8a';g.fillRect(a.x-18,a.y-35,36,7)}
  if(a.boost>t&&mode===1){g.fillStyle='#ffe480';g.fillRect(a.x-20,a.y-41,40,6)}
  if(!a.red&&a.stamina<90){g.fillStyle='#efbb42';g.fillRect(a.x-20,a.y+32,.4*a.stamina,6)}
