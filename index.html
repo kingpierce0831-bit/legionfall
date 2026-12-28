@@ -83,10 +83,17 @@ button:hover:not(:disabled){border-color:#c89650}
 #history{line-height:1.7;margin:10px 0;font-size:13px}
 #wallhint{min-height:30px}
 #gate{pointer-events:none}
+#threat,#chiefBar{position:absolute;z-index:2;left:2%;background:#1d1818eb;color:#ffdaa5;border:1px solid #c87948;min-height:0;padding:6px 9px;font-size:11px;border-radius:6px}
+#threat{top:2%}#chiefBar{bottom:2%;pointer-events:none;max-width:32%;font-weight:700}
+#abilities button:disabled{opacity:.78;color:#bdc8c8}
+#abilities button.active,#spell.active{outline:2px solid #efc568;outline-offset:-2px}
+#map.targeting{cursor:crosshair}
+#end{overflow-y:auto}
+@media(max-width:410px){#chiefBar{bottom:10%;font-size:10px}#brief{padding:6px 9px}#commands button{font-size:12px}}
 </style>
 <main><header><strong><svg id=crest viewBox="0 0 30 36"><path fill="#936332" stroke="#ffda88" d="M2 4L15 1 28 4V20Q27 27 15 35 3 27 2 20Z"/><path fill="#162b38" d="M5 6L15 4 25 6V19Q24 26 15 31 6 26 5 19Z"/><path fill="#ffdf95" d="M14 7h2v9h6v3h-6v8h-2v-8H8v-3h6Z"/></svg>LEGION<i>FALL</i></strong><span id=wave></span><b id=gold></b></header>
 <section><i id=allies></i><span id=phase></span><span id=foes style="color:#ff867e"></span></section><div id=bar><div id=fill></div></div>
-<select id=arena aria-label="Battlefield"><option>Wild frontier</option><option>Thornwood</option><option>Frostwater</option><option>Ember Canyon</option><option>Golden Delta</option></select><nav id=travel><button id=north>↑ Frontier</button><button id=region>Oakhold</button><button id=home>Keep ↓</button></nav><div id=bill hidden style="text-align:center;font-size:12px"></div><div id=report></div><article><canvas id=map width=1000 height=1000></canvas><span id=gate></span><aside id=end hidden><h2 id=title></h2><p id=loot></p><button id=next>Continue</button></aside></article><nav id=lens><button id=minus>−</button><button id=view>1×</button><button id=plus>+</button><button id=path>Routes</button><button id=pan>Pan</button></nav></main>
+<select id=arena aria-label="Battlefield"><option>Wild frontier</option><option>Thornwood</option><option>Frostwater</option><option>Ember Canyon</option><option>Golden Delta</option></select><nav id=travel><button id=north>↑ Frontier</button><button id=region>Oakhold</button><button id=home>Keep ↓</button></nav><div id=bill hidden style="text-align:center;font-size:12px"></div><div id=report></div><article><canvas id=map width=1000 height=1000></canvas><button id=threat hidden></button><div id=chiefBar hidden></div><span id=gate></span><aside id=end hidden><h2 id=title></h2><p id=loot></p><button id=next>Continue</button></aside></article><nav id=lens><button id=minus>−</button><button id=view>1×</button><button id=plus>+</button><button id=path>Routes</button><button id=pan>Pan</button></nav></main>
 <div><nav><button id=speed>1× speed</button><button id=go>Start battle</button><button id=rally hidden>Rally</button><button id=spell hidden>Meteor</button></nav>
 <nav id=tactics><button id=bridge hidden>Bridge tools</button><button id=release hidden>Spring ambush</button></nav><nav id=commands hidden><button id=direct>Set banner</button><button id=stance>Advance</button><button id=resetCam>Keep</button></nav><nav id=abilities hidden><button id=arc>Arc</button><button id=ice>Frost</button><button id=heal>Mend</button><button id=shield>Ward</button><button id=fix>Repair</button></nav><div id=setup><div id=realm><section><b id=stock></b><button id=town>Kingdom</button></section><nav><button id=wood>Palisade</button><button id=stone>Stone wall</button><button id=fort>Tower</button><button id=erase>Remove</button><button id=undo>Undo</button></nav><nav id=blueprints><button id=ringWood>Timber ring</button><button id=ringStone>Stone ring</button></nav><p id=wallhint></p><button id=defend style="width:100%">Order army to hold walls</button></div>
 <dialog id=village><section><div><strong>OAKHOLD</strong><div id=stage></div></div><button id=leave>Done</button></section>
@@ -104,7 +111,9 @@ button:hover:not(:disabled){border-color:#c89650}
 <details><summary>How production and expansion work</summary><p>The keep houses four people. Cottages add two beds per level. With a free bed and 15 food after meals, one settler joins per harvest and uses 5 food. Every two residents need 1 food, rounded up. A shortage halves wood and stone from workplaces until everyone eats again.</p><p>Tap a building and use − or + to change its crew. Each level opens one worker slot. The first worker runs the building, each extra worker adds 50% of its base output. The ledger shows the next net change after meals and arrivals. Harvest every minute and after battles, with up to 15 minutes of catch-up. Provinces add production. Rations cost 15 food per battle for +20% troop health. Each district adds 30 army supply for this kingdom. Train upgrades survive defeat. You keep the last producer of each resource.</p></details></dialog>
 <section><span id=supply></span><i id=tip></i><button id=fillSupply>Fill ranks</button></section>
 <button id=muster style="width:100%;margin-top:6px" hidden>Move formation to frontier ↑</button><details id=brief><summary id=waveName></summary><small id=intel></small><div id=objective></div></details><nav id=types></nav><p id=desc></p><nav><button id=auto>Auto deploy</button><button id=mass>Militia</button><button id=clear>Clear</button><button id=order>Advance</button></nav>
-<p><b>Legionfall 0.14 • The marches</b> · Tap Routes once for approach paths, twice for movement costs, and again to clear. Zoom in for numbers. Green tiles cost less to reach Oakhold. Red includes long detours or a forced breach. At rank zero, Arc jumps between up to ten visible enemies with a clear path. It recharges in 19 seconds.</p>
+<p><b>Legionfall 0.15 • The war horn</b> · Tap Routes once for approach paths, twice for movement costs, and again to clear. Zoom in for numbers. Green tiles cost less to reach Oakhold. Red includes long detours or a forced breach. At rank zero, Arc jumps between up to ten visible enemies with a clear path. It recharges in 19 seconds.</p>
+<p><b>Battle controls</b> • Press and drag to preview a targeted spell. Release on the map to cast or outside to cancel. Pinch to zoom. A red ring warns of a war chief’s shockwave. Ward reduces the damage. Tap the threat button to center the camera on a nearby spotted enemy.</p>
+<p><b>Keyboard</b> • Space pauses or resumes. Use 1–6 for Meteor, Arc, Frost, Mend, Ward and Repair. B places or recalls a banner. Escape cancels targeting. Use + and − to zoom and 0 for the whole map.</p>
 <h3>Campaign record</h3><div id=history></div>
 <p><b>Defenses</b> • Ring blueprints add a square perimeter with four openings. Tap to review cost and upkeep before building. Existing walls and troops are preserved. Undo reverses the whole blueprint. Towers target threats nearest Oakhold.</p>
 <p><b>Orders</b> • Set a banner to gather squads on open ground, even while paused. Recall it to resume normal combat. Hold keeps the line in place except for nearby threats. Tap the minimap while zoomed in to move the camera. Train upgrades all six spells and Rally.</p>
@@ -1010,7 +1019,7 @@ function reinforce(limit=Infinity){
 }
 $('fillSupply').onclick=()=>{let gain=reinforce();$('desc').textContent=gain?'Reinforcements deployed • +'+gain+' soldiers':'No free land here. Paint the remaining supply manually.'}
 function incursion(){
- if(s.w%5===0)return ['War chief','A heavily armored chief leads a mixed host. Focus fire before the gate falls.',-1]
+ if(s.w%5===0)return ['War chief','The chief charges a shockwave for two seconds. Use Ward or move outside its red ring.',-1]
  if(s.w===1)return ['Border raid','A mixed host approaches from all sides. Watch the roads and keep archers behind your line.',-1]
  return [
  ['Wolf riders','Extra cavalry rush the gaps. Deploy pikes behind chokepoints.',4],
@@ -1049,7 +1058,7 @@ function select(i){if(aim==='bridge'){aim=false;$('bridge').classList.remove('ac
 Array.from($('types').children).forEach((b,i)=>b.onclick=()=>select(i))
 function setup(){
  while(s.skills.length<15)s.skills.push(0)
- beacon=-1;orderPath=null;$('commands').hidden=true
+ preview=null;beacon=-1;orderPath=null;$('commands').hidden=true
  let previousDepth=depth;seedWorld()
  if(previousDepth!==depth||resetPending){cx=cy=C;zoom=1;resetPending=false}
  $('travel').hidden=!depth;$('muster').hidden=!depth;$('muster').textContent='Spread formation to outer perimeter'
@@ -1081,7 +1090,35 @@ function setup(){
  });prepare();if(showRoute)paths();save();hud();draw()
 }
 $('defend').onclick=()=>{s.o=s.o===1?0:1;$('order').textContent=s.o?'Hold walls':'Advance';save();hud()}
+let threat=null,preview=null
+function tacticalHud(){
+ c.classList.toggle('targeting',!!aim)
+ let chief=null,nearest=Infinity
+ threat=null
+ if(mode===1)for(let a of units){
+ if(!a.red||a.h<=0||!visible(a))continue
+ if(a.big)chief=a
+ let d=radius(a.x,a.y)
+ if(d<nearest){nearest=d;threat=a}
+ }
+ $('chiefBar').hidden=!chief
+ if(chief){
+ let p=Math.ceil(100*chief.h/chief.max)
+ $('chiefBar').textContent=(chief.windup?'Shockwave':'Chief')+' · '+p+'%'
+ $('chiefBar').style.background='linear-gradient(90deg,#963f2f '+p+'%,#21191ceb '+p+'%)'
+ }
+ $('threat').hidden=!threat||!!aim
+ if(threat){
+ let dirs=['E','SE','S','SW','W','NW','N','NE'],a=Math.atan2(threat.y-C,threat.x-C)
+ $('threat').textContent=(nearest<400?'⚠ Gate':'Track')+' · '+dirs[(Math.round(a*4/Math.PI)+8)%8]+' ↗'
+ }
+}
+$('threat').onclick=()=>{
+ if(!threat||!visible(threat))return
+ cx=threat.x;cy=threat.y;zoom=Math.max(zoom,span/1300);camera();draw()
+}
 function hud(){
+ tacticalHud()
  $('bridge').classList.toggle('active',aim==='bridge')
  $('go').disabled=mode===2||(!mode&&!s.p.length)
  if(!mode)$('go').textContent=s.p.length?'Start battle':'Deploy troops'
@@ -1190,14 +1227,43 @@ function cast(x,y){
  if(ice)ready.ice=t+17;else spell=t+13
  aim=false;$('report').textContent='Hold the line!';hud();draw()
 }
+function aimPreview(){
+ if(!preview||!aim||mode!==1)return
+ let [x,y]=preview,r=({arc:150,spell:225,ice:375,direct:75})[aim]
+ if(!r)return
+ let good=inside(x,y)&&(aim==='direct'?!solid(cell(x,y)):seen[0][cell(x,y)+offset])
+ let col=good?({arc:'#83d4ff',ice:'#a3ffed',spell:'#ffd076',direct:'#ffe6a5'})[aim]:'#fd7866'
+ g.save();g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=col+'33';g.fill();g.strokeStyle=col;g.lineWidth=span/zoom*.004;g.stroke()
+ g.beginPath();g.moveTo(x-27,y);g.lineTo(x+27,y);g.moveTo(x,y-27);g.lineTo(x,y+27);g.stroke();g.restore()
+}
+function showHorn(){
+ if(!boss||mode!==1)return
+ for(let a of units)if(a.windup&&visible(a)){
+ let {x,y,end}=a.windup
+ g.save();g.beginPath();g.arc(x,y,260,0,7);g.fillStyle='#ff3b2740';g.fill()
+ g.lineWidth=8;g.strokeStyle='#ff5b42';g.stroke()
+ g.beginPath();g.arc(x,y,Math.max(1,(end-t)*130),0,7);g.strokeStyle='#fff0aa';g.stroke();g.restore()
+ }
+}
+document.addEventListener('keydown',e=>{
+ if(e.repeat||e.altKey||e.metaKey||e.ctrlKey||document.querySelector('dialog[open]')||mode===2)return
+ if(e.key==='Escape'){aim=false;preview=null;hud();draw();return}
+ let id=({'0':'view','+':'plus','=':'plus','-':'minus'})[e.key]
+ if(mode===1)id=id||({' ':'go',1:'spell',2:'arc',3:'ice',4:'heal',5:'shield',6:'fix',b:'direct',B:'direct'})[e.key]
+ if(id){e.preventDefault();$(id).click()}
+})
 let fingers=new Map(),moved=false
 function point(e){let r=c.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
 function world(p){return [cx+(p[0]-.5)*span/zoom,cy+(p[1]-.5)*span/zoom]}
 c.onwheel=e=>{e.preventDefault();zoomTo(zoom*(e.deltaY>0?.8:1.25),...point(e))}
-c.onpointerdown=e=>{if(mode===2)return;c.setPointerCapture(e.pointerId);let p=point(e);fingers.set(e.pointerId,p);moved=fingers.size>1}
+c.onpointerdown=e=>{if(mode===2)return;c.setPointerCapture(e.pointerId);let p=point(e);fingers.set(e.pointerId,p);moved=fingers.size>1
+ preview=!moved&&mode===1&&aim&&aim!=='bridge'&&(!pause||aim==='direct')?world(p):null
+ if(preview)draw()
+}
 c.onpointermove=e=>{
  if(!fingers.has(e.pointerId))return
  let p=point(e),prev=fingers.get(e.pointerId),dx=p[0]-prev[0],dy=p[1]-prev[1]
+ if(preview&&fingers.size===1){preview=world(p);draw();return}
  if(!moved&&Math.hypot(dx,dy)<.012)return
  moved=true;fingers.set(e.pointerId,p)
  if(fingers.size>1){
@@ -1210,6 +1276,10 @@ c.onpointermove=e=>{
 c.onpointerup=e=>{
  if(!fingers.has(e.pointerId))return
  let q=point(e)
+ if(preview){
+ preview=null
+ if(q.some(v=>v<0||v>1)){aim=false;hud();draw();return finishPointer(e)}
+ }
  if(!moved&&zoom>1&&q[0]>=.835&&q[0]<=.988&&q[1]>=.012&&q[1]<=.165){
  cx=(q[0]-.84)*span/.143;cy=(q[1]-.017)*span/.143;camera();draw();return finishPointer(e)
  }
@@ -1218,7 +1288,7 @@ c.onpointerup=e=>{
  fingers.delete(e.pointerId);endStroke();if(!mode)save()
 }
 function finishPointer(e){fingers.delete(e.pointerId);endStroke()}
-c.onlostpointercapture=c.onpointercancel=e=>{fingers.delete(e.pointerId);endStroke()}
+c.onlostpointercapture=c.onpointercancel=e=>{preview=null;fingers.delete(e.pointerId);endStroke()}
 $('muster').onclick=()=>{
  if(!s.p.length)s.p=form(cap(),false)
  ring(s.p,false,true);build='';setup();jump()
@@ -1247,8 +1317,25 @@ $('go').onclick=()=>{
  $('setup').hidden=true;$('rally').hidden=$('help').hidden=false;$('go').textContent='Pause';hud();window.scrollTo(0,0)
 }
 function hurt(a,n){if(a.h<=0)return;a.h-=n*(!a.red&&t<ward?.5:1);a.flash=t+.09;if(a.h<=0){if(a.red)kills++;if((!a.red||visible(a))&&scars.length<500)scars.push({x:a.x,y:a.y,r:23})}}
+function warHorn(){
+ for(let chief of units){
+ if(!chief.big||!chief.red||chief.h<=0)continue
+ if(chief.windup){
+ if(t>=chief.windup.end){
+ let {x,y}=chief.windup
+ for(let a of units)if(!a.red&&a.h>0&&(a.x-x)**2+(a.y-y)**2<=260**2)hurt(a,38)
+ fx.push({x,y,r:260,end:t+.5})
+ chief.windup=null;chief.horn=t+10
+ }
+ }else if(t>=(chief.horn||0)&&visible(chief)&&units.some(a=>!a.red&&a.h>0&&(a.x-chief.x)**2+(a.y-chief.y)**2<220**2)){
+ chief.windup={x:chief.x,y:chief.y,end:t+2}
+ if(!aim)$('report').textContent='War horn • use Ward or clear the red circle'
+ }
+ }
+}
 function step(dt){
  t+=dt;if(reroute)paths();if(t>=visionTime){vision();visionTime=t+.25}
+ if(boss)warHorn()
  if(t>=fieldTimer){reversePath=flow(true);fieldTimer=t+.65}
  let teams=[[],[]],grid=new Map(),sectors=[new Map(),new Map()]
  for(let a of units){
@@ -1272,7 +1359,7 @@ function step(dt){
  if(b){hurt(b,22*(cover(b)===1?.45:1));fx.push({x,y,X:b.x,Y:b.y,end:t+.18})}
  }}
  for(let a of units){
- if(a.h<=0)continue
+ if(a.h<=0||a.windup)continue
  let ox=a.x,oy=a.y
  let b,d=Infinity,k=a.k
  let lv=a.red?0:s.skills[k],range=[43,390,47,95,49,330,540][k]*(k===1?1+.08*lv:1)
@@ -1361,6 +1448,8 @@ function step(dt){
  s.record.length=Math.min(10,s.record.length)
  mode=2;for(let w of Object.values(s.realm.walls))delete w.paid;$('bridge').hidden=$('release').hidden=true;s.m+=gain;let collected=yieldGoods(1)
  $('title').textContent=win?'Oakhold secured':gate<=0?'Gate breached':'Overrun';$('loot').textContent=(kills*48)+' orcs defeated · +'+gain+' gold'+(bonus?' (25 defense bonus)':'')+' • Harvest '+collected+' • '+breaches+' destroyed, '+lostWalls+' unfunded'
+ let survivors=units.filter(a=>!a.red).reduce((n,a)=>n+Math.ceil(a.h/a.max*48),0)
+ $('loot').textContent+=' • '+survivors.toLocaleString()+' defenders left • '+Math.ceil(t)+'s'
  $('next').textContent=win?'Next wave':'Regroup';$('end').hidden=false
  hud()
  if(win){
@@ -1697,7 +1786,7 @@ function draw(){
  let progress=Math.min(1,1-(f.end-t)/.25),u=Math.max(0,progress-.24)
  let pos=v=>[f.x+(f.X-f.x)*v,f.y+(f.Y-f.y)*v-160*v*(1-v)]
  g.strokeStyle=f.red?'#ffa848':'#fff4b8';g.lineWidth=4;g.beginPath();g.moveTo(...pos(u));g.lineTo(...pos(progress));g.stroke()}
- g.resetTransform()
+ showHorn();aimPreview();g.resetTransform()
  if(mode===1&&rally>t){g.lineWidth=8;g.strokeStyle='#ffd079';g.strokeRect(0,0,1000,1000)}
  if(zoom>1){let ratio=143/span;g.fillStyle='#172f29ed';g.fillRect(835,12,153,153)
  g.fillStyle='#677572'
