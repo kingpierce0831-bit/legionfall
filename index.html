@@ -73,24 +73,40 @@ button:hover:not(:disabled){border-color:#c89650}
 #title{margin:5px 0}#loot{line-height:1.55}
 @media(min-width:950px){body>div{margin-top:38px;background:#101f22;border:1px solid #354749;border-radius:16px;padding:15px;align-self:start}}
 @media(max-width:370px){header strong{font-size:16px}#wave,#gold{padding:4px;font-size:11px}}
+#projects{background:#243537;border:1px solid #53523c;border-radius:8px;padding:8px;color:#ffda91}
+#projects select{background:#112429;color:#ffedcd;border:1px solid #6e6953;font-size:16px;padding:6px;border-radius:5px;min-width:0;width:31%}
+#works{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px}
+#works button{font-size:12px;padding:6px}#works small{font-size:11px}
+#brief{padding:9px 12px;background:linear-gradient(105deg,#263839,#162327);border:1px solid #445655;border-radius:8px;margin:8px 0;font-size:12px;line-height:1.5}
+#brief small{color:#c0d4d4}#brief summary{cursor:pointer;color:#ffd389}
+#blueprints button{min-height:38px;font-size:12px}
+#history{line-height:1.7;margin:10px 0;font-size:13px}
+#wallhint{min-height:30px}
+#gate{pointer-events:none}
 </style>
 <main><header><strong><svg id=crest viewBox="0 0 30 36"><path fill="#936332" stroke="#ffda88" d="M2 4L15 1 28 4V20Q27 27 15 35 3 27 2 20Z"/><path fill="#162b38" d="M5 6L15 4 25 6V19Q24 26 15 31 6 26 5 19Z"/><path fill="#ffdf95" d="M14 7h2v9h6v3h-6v8h-2v-8H8v-3h6Z"/></svg>LEGION<i>FALL</i></strong><span id=wave></span><b id=gold></b></header>
 <section><i id=allies></i><span id=phase></span><span id=foes style="color:#ff867e"></span></section><div id=bar><div id=fill></div></div>
 <select id=arena aria-label="Battlefield"><option>Wild frontier</option><option>Thornwood</option><option>Frostwater</option><option>Ember Canyon</option><option>Golden Delta</option></select><nav id=travel><button id=north>↑ Frontier</button><button id=region>Oakhold</button><button id=home>Keep ↓</button></nav><div id=bill hidden style="text-align:center;font-size:12px"></div><div id=report></div><article><canvas id=map width=1000 height=1000></canvas><span id=gate></span><aside id=end hidden><h2 id=title></h2><p id=loot></p><button id=next>Continue</button></aside></article><nav id=lens><button id=minus>−</button><button id=view>1×</button><button id=plus>+</button><button id=path>Routes</button><button id=pan>Pan</button></nav></main>
 <div><nav><button id=speed>1× speed</button><button id=go>Start battle</button><button id=rally hidden>Rally</button><button id=spell hidden>Meteor</button></nav>
-<nav id=tactics><button id=bridge hidden>Bridge tools</button><button id=release hidden>Spring ambush</button></nav><nav id=commands hidden><button id=direct>Set banner</button><button id=stance>Advance</button><button id=resetCam>Keep</button></nav><nav id=abilities hidden><button id=arc>Arc</button><button id=ice>Frost</button><button id=heal>Mend</button><button id=shield>Ward</button><button id=fix>Repair</button></nav><div id=setup><div id=realm><section><b id=stock></b><button id=town>Kingdom</button></section><nav><button id=wood>Palisade</button><button id=stone>Stone wall</button><button id=fort>Tower</button><button id=erase>Remove</button><button id=undo>Undo</button></nav><p id=wallhint></p><button id=defend style="width:100%">Order army to hold walls</button></div>
+<nav id=tactics><button id=bridge hidden>Bridge tools</button><button id=release hidden>Spring ambush</button></nav><nav id=commands hidden><button id=direct>Set banner</button><button id=stance>Advance</button><button id=resetCam>Keep</button></nav><nav id=abilities hidden><button id=arc>Arc</button><button id=ice>Frost</button><button id=heal>Mend</button><button id=shield>Ward</button><button id=fix>Repair</button></nav><div id=setup><div id=realm><section><b id=stock></b><button id=town>Kingdom</button></section><nav><button id=wood>Palisade</button><button id=stone>Stone wall</button><button id=fort>Tower</button><button id=erase>Remove</button><button id=undo>Undo</button></nav><nav id=blueprints><button id=ringWood>Timber ring</button><button id=ringStone>Stone ring</button></nav><p id=wallhint></p><button id=defend style="width:100%">Order army to hold walls</button></div>
 <dialog id=village><section><div><strong>OAKHOLD</strong><div id=stage></div></div><button id=leave>Done</button></section>
 <canvas width=680 height=472 id=settlement aria-label="Oakhold. Tap a building to upgrade it or a plus to build."></canvas>
 <div id=ledger></div><section><i id=labor></i><span id=harvestTime></span></section>
 <p id=foodLine></p>
+<details id=projects><summary>Royal projects &amp; trade</summary>
+<div id=works></div><p>Trade 20 surplus goods for 10 of another resource.</p>
+<nav><select aria-label="Sell resource" id=sell><option>Wood</option><option>Stone</option><option>Food</option></select><button id=trade>Trade →</button><select aria-label="Buy resource" id=buy><option>Wood</option><option selected>Stone</option><option>Food</option></select></nav>
+<p id=tradeHint role=status></p></details>
 <details id=peoplePanel><summary>Residents &amp; work assignments</summary><nav><button id=autoJobs>Balance jobs</button><button id=settlers></button></nav><div id=roster></div><p id=news></p></details>
 <section><b id=lotname></b><small>Tap a plot or +</small></section>
 <div id=jobs><button id=minusJob aria-label="Release worker">−</button><div><b id=jobtext></b><small id=team></small></div><button id=plusJob aria-label="Assign worker">+</button></div><p id=domestic></p><div id=plans></div><p id=feedback role=status></p>
 <button id=expand></button><button id=meal></button>
 <details><summary>How production and expansion work</summary><p>The keep houses four people. Cottages add two beds per level. With a free bed and 15 food after meals, one settler joins per harvest and uses 5 food. Every two residents need 1 food, rounded up. A shortage halves wood and stone from workplaces until everyone eats again.</p><p>Tap a building and use − or + to change its crew. Each level opens one worker slot. The first worker runs the building, each extra worker adds 50% of its base output. The ledger shows the next net change after meals and arrivals. Harvest every minute and after battles, with up to 15 minutes of catch-up. Provinces add production. Rations cost 15 food per battle for +20% troop health. Each district adds 30 army supply for this kingdom. Train upgrades survive defeat. You keep the last producer of each resource.</p></details></dialog>
 <section><span id=supply></span><i id=tip></i><button id=fillSupply>Fill ranks</button></section>
-<button id=muster style="width:100%;margin-top:6px" hidden>Move formation to frontier ↑</button><nav id=types></nav><p id=desc></p><nav><button id=auto>Auto deploy</button><button id=mass>Militia</button><button id=clear>Clear</button><button id=order>Advance</button></nav>
-<p><b>Legionfall 0.13 • Field command</b> · Tap Routes once for approach paths, twice for movement costs, and again to clear. Zoom in for numbers. Green tiles cost less to reach Oakhold. Red includes long detours or a forced breach. At rank zero, Arc jumps between up to ten visible enemies with a clear path. It recharges in 19 seconds.</p>
+<button id=muster style="width:100%;margin-top:6px" hidden>Move formation to frontier ↑</button><details id=brief><summary id=waveName></summary><small id=intel></small><div id=objective></div></details><nav id=types></nav><p id=desc></p><nav><button id=auto>Auto deploy</button><button id=mass>Militia</button><button id=clear>Clear</button><button id=order>Advance</button></nav>
+<p><b>Legionfall 0.14 • The marches</b> · Tap Routes once for approach paths, twice for movement costs, and again to clear. Zoom in for numbers. Green tiles cost less to reach Oakhold. Red includes long detours or a forced breach. At rank zero, Arc jumps between up to ten visible enemies with a clear path. It recharges in 19 seconds.</p>
+<h3>Campaign record</h3><div id=history></div>
+<p><b>Defenses</b> • Ring blueprints add a square perimeter with four openings. Tap to review cost and upkeep before building. Existing walls and troops are preserved. Undo reverses the whole blueprint. Towers target threats nearest Oakhold.</p>
 <p><b>Orders</b> • Set a banner to gather squads on open ground, even while paused. Recall it to resume normal combat. Hold keeps the line in place except for nearby threats. Tap the minimap while zoomed in to move the camera. Train upgrades all six spells and Rally.</p>
 <p><b>Scouting</b> • Riders detect hidden units at 410 range. Towers see farther and detect hidden enemies within 260. Regular troops detect them within 105. Fog hides units, not terrain. Blue rivers block movement. Use Bridge tools on Frostwater or Golden Delta to add a crossing or demolish an existing one. Light stone fords remain passable at reduced speed.</p><p><b>Ambush</b> • Cycle Advance to Ambush. Woodland troops wait for Spring ambush or close contact. Green marks mean concealed, orange means detected. Stationary troops hide after 2s in woods. Attacking reveals them for 4s. Striking from concealment adds 60% damage for 3s. Deploy riders in open terrain as scouts or in the woods as ambush cavalry. Uphill movement costs stamina and slows tired battalions. Cliffs and thick woods block sight and shots.</p><p>Towers fire at up to four targets inside the range circle. Leave three sections between towers. Tap Routes to preview eight possible paths. Yellow bars mark an active ambush bonus. Red dots show where your walls force a breach. Defend Oakhold from every direction. Walls block both armies under every order. Leave gaps for sorties. Each round, a palisade section costs 1 wood, stone costs 1 stone, and towers cost 2 wood and 1 stone. Paid sections recover. Unfunded sections collapse, and destroyed ones need rebuilding. Three wins add land on every side. Drag inside the dashed border to deploy. Pinch or use + to zoom. Pan to scout, tap the zoom level to reset. Each battalion represents 48 soldiers.</p><p id=terrain></p><p>Woods reduce arrow damage by 55% for both armies and slow movement by 20%. Gold ridges add 200 sight and increase ranged damage and range by 25%.</p><hr><section>Army upgrades <small>Permanent on this device</small></section><div id=logistics role=status></div><nav id=shop></nav><section>War academy <small>5 ranks per skill</small></section><div id=academy></div><button id=reset>Reset campaign</button></div>
 <p id=help hidden>Tap Arc, Meteor or Frost, then tap a target. Arc jumps to up to 10 visible enemies. Frost slows enemies for 7s. Mend heals 35% across your army. Ward halves incoming damage for 6s. Repair restores 30 Oakhold health. Rally gives +60% attack for 5s.</p><p id=warning></p></div>
@@ -202,10 +218,23 @@ function terrainMask(){
  let start=50+(u<3||u>7?50:0)
  shelves[id]=+(u<11&&r%300>=start&&r%300<start+100)
  }
+ if(s.wild&&r<1300){
+ // Eroded inner spurs stay clear of both stream beds.
+ let east=Math.abs(x)>Math.abs(y),u=Math.abs(east?y:x),v=Math.abs(east?x:y)
+ let h=(s.seed%113)+(x<0?19:0)+(y<0?7:0)+(east?61:0)
+ let axis=900+50*Math.round(1.5*Math.sin(u/118+h))
+ let width=130-Math.abs(u-435)*.36+25*Math.sin(u/66+h)
+ if(east&&u>=225&&u<625&&Math.abs(v-axis)<width&&!(y>0&&y>=475&&regionKind(0)===3)&&!(y<0&&y<=-575))shelves[id]=1
+ if(!east&&u>=200&&u<675&&Math.abs(v-axis)<width){
+ let k=regionKind(0),riverY=(y<0?-800:700)
+ if(!(y<0&&(k===1||k===3)||y>0&&k===3)||Math.abs(y-riverY)>275)shelves[id]=1
+ }
+ }
  if(cliff(id))rocks.push(id)
  }
 }
 function cliff(id){
+ if(s.wild)return !!shelves[id]
  if(shelves[id])return true
  let x=Math.abs(atX(id)-C),y=Math.abs(atY(id)-C)
  return (x>=850&&x<1050&&y>=300&&y<650)||(y>=850&&y<1050&&x>=300&&x<650)
@@ -232,7 +261,7 @@ function moveSafe(a,ox,oy){
 }
 
 function seedWorld(){
- if(!s.seed)s.seed=1+Math.floor(Math.random()*2147483646)
+ if(!s.seed){s.seed=1+Math.floor(Math.random()*2147483646);s.wild=true}
  s.origin??=s.w-1;s.best??=0
  depth=Math.floor((s.w-1-s.origin)/3);north=offset=0;initRealm();resizeKingdom()
 }
@@ -303,6 +332,8 @@ function showPaths(){
 function initRealm(){
  s.realm??={stock:[145,65,30],plots:[1,2,3,0,0,0,0,0,0],walls:{},last:Date.now(),meal:false}
  let r=s.realm
+ r.projects??=[0,0,0,0]
+ for(let i=0;i<3;i++)if(!Number.isFinite(r.stock[i]))r.stock[i]=0
  if(!r.people){
  if(r.last<Date.now()-60000){let cycles=Math.min(15,Math.floor((Date.now()-r.last)/60000)),bonus=[0,0,0];for(let i=1;i<=Math.floor((s.w-1-(s.origin??s.w-1))/3);i++){let k=[0,1,1,2][regionKind(i)];bonus[k]+=[6,4,3][k]}r.plots.forEach(slot=>{let k=slot%10-1;if(k>=0&&k<3)bonus[k]+=[18,12,8][k]*rank(slot)});r.stock=r.stock.map((v,i)=>v+cycles*bonus[i]);r.last=Date.now()}
  r.people=[];r.nextId=0;r.hungry=false;r.settlers=true
@@ -334,7 +365,7 @@ function output(i,workers=staff(i).length,v=s.realm.plots[i]){
 function upkeep(){return Math.ceil(population()/2)}
 initRealm()
 function rates(){
- let out=[0,0,0,staff(-1).length]
+ let [food,wood,stone]=s.realm.projects,out=[wood*6,stone*4,food*5,staff(-1).length]
  s.realm.plots.forEach((v,i)=>{if(v&&v%10!==4)out[v%10-1]+=output(i)})
  return out
 }
@@ -367,7 +398,7 @@ function harvest(){
  let r=s.realm,n=Math.floor((Date.now()-r.last)/60000)
  if(n>0){yieldGoods(Math.min(n,15));r.last+=n*60000;save();kingdom()}
 }
-function pay(cost,sign=1){s.realm.stock.forEach((v,i)=>s.realm.stock[i]-=sign*cost[i])}
+function pay(cost,sign=1){s.realm.stock.forEach((v,i)=>s.realm.stock[i]-=sign*(cost[i]??0))}
 function afford(cost){return cost.every((x,i)=>s.realm.stock[i]>=x)}
 function stockText(values){return values.map((v,i)=>v?goods[i]+' '+v:'').filter(Boolean).join(' · ')}
 const land=$('settlement'),ink=land.getContext('2d')
@@ -578,7 +609,40 @@ $('autoJobs').onclick=()=>{
  save();kingdom();message('Jobs balanced • farms first, then other workplaces, then extra shifts.')
 }
 
+const blueprints=[
+ ['Granary',[36,15,8],'+5 food per harvest'],
+ ['Forester lodge',[22,22,8],'+6 wood per harvest'],
+ ['Stoneworks',[36,12,8],'+4 stone per harvest'],
+ ['Watch fires',[40,30,15],'+125 tower sight']
+]
+function exchange(){
+ let a=$('sell').selectedIndex,b=$('buy').selectedIndex,stock=s.realm.stock
+ $('trade').disabled=a===b||stock[a]<20
+ $('tradeHint').textContent=a===b?'Choose different goods.':stock[a]<20?'Need '+(20-stock[a])+' more '+goods[a].toLowerCase()+'.':'After trade • '+(stock[a]-20)+' '+goods[a]+' · '+(stock[b]+10)+' '+goods[b]
+}
+$('sell').onchange=$('buy').onchange=exchange
+$('trade').onclick=()=>{
+ let a=$('sell').selectedIndex,b=$('buy').selectedIndex,stock=s.realm.stock
+ if(a===b||stock[a]<20)return
+ stock[a]-=20;stock[b]+=10;save();kingdom()
+}
+function projects(){
+ let r=s.realm
+ $('works').replaceChildren()
+ blueprints.forEach(([name,base,benefit],id)=>{
+ let lv=r.projects[id],price=base.map(n=>n*(lv+1)),b=document.createElement('button')
+ b.innerHTML=name+' · '+lv+'/3<small>'+benefit+'</small><small>'+(lv===3?'Complete':stockText(price))+'</small>'
+ b.disabled=lv>=3||!afford(price)
+ b.onclick=()=>{
+ if(r.projects[id]!==lv||lv>=3||!afford(price))return
+ pay(price);r.projects[id]++;save();kingdom();prepare();draw()
+ }
+ $('works').append(b)
+ })
+ exchange()
+}
 function kingdom(){
+ projects()
  quote()
  let r=s.realm,inc=rates(),sums=goods.map((v,i)=>v+' '+r.stock[i]).join('  ·  ')
  if(selected>=r.plots.length)selected=0
@@ -640,6 +704,29 @@ function chooseWall(v){
 }
 for(let id of ['wood','stone','fort','erase'])$(id).onclick=()=>chooseWall(build===id?'':id)
 
+function perimeter(type){
+ let r=s.realm,plan=[],total=[0,0,0],existing=Object.keys(r.walls).length
+ // 16 by 16, centered on Oakhold. Leave open roads at all four gates.
+ for(let j=-8;j<8;j++)for(let i=-8;i<8;i++){
+ if(Math.max(Math.abs(i+.5),Math.abs(j+.5))!==7.5||Math.min(Math.abs(i+.5),Math.abs(j+.5))<1)continue
+ let id=cell(C+i*50+25,C+j*50+25)
+ if(solid(id)||water(id)||s.p.some(a=>cell(a.x,a.y)===id))continue
+ let n=1+Math.floor((existing+plan.length)/60),cost=type==='wood'?[n,0,0]:[0,2*n,0]
+ cost.forEach((v,k)=>total[k]+=v);plan.push({id,cost})
+ }
+ let hint=$('wallhint')
+ if(!plan.length){hint.textContent='No free sections at this perimeter. Move troops or dismantle walls first.';return}
+ let due=bill().due.slice();due[type==='wood'?0:1]+=plan.length
+ if(!afford(total)){hint.textContent=plan.length+' sections • need '+missing(total)+' more to build. Upkeep will be '+stockText(due)+'.';return}
+ let shortage=due.some((n,i)=>r.stock[i]<n+total[i])
+ if(!confirm('Build '+plan.length+' sections for '+stockText(total)+'? Total round upkeep will be '+stockText(due)+'.'+(shortage?' Current stock cannot cover the next round.':'')))return
+ undo.push([JSON.parse(JSON.stringify(r.walls)),total]);if(undo.length>15)undo.shift()
+ pay(total);let max=type==='wood'?180:550
+ for(let {id,cost} of plan)r.walls[id]={type,cost,h:max,max}
+ prepare();kingdom();if(showRoute)paths();save();draw();hint.textContent=plan.length+' sections added • '+stockText(due)+' per round. Check all four approaches.'
+}
+$('ringWood').onclick=()=>perimeter('wood')
+$('ringStone').onclick=()=>perimeter('stone')
 function wallDrag(p){
  let r=s.realm
  if(!stroke)stroke={p,old:JSON.stringify([r.walls,r.stock.slice(0,2)]),delta:[0,0],changed:false}
@@ -711,7 +798,7 @@ function engineering(x,y){
  if(!afford([24,8,0]))return note('Bridge needs 24 wood and 8 stone.')
  pay([24,8,0]);links.push(col);note('Bridge built • both armies can cross')
  }
- for(let a of [...units,...enemy,...s.p])relocate(a)
+ for(let a of [...(mode?units:[]),...enemy,...s.p])relocate(a)
  paths();kingdom();if(!mode)prepare();else vision();save();hud();draw()
 }
 function riverArt(Y,size){
@@ -739,7 +826,7 @@ function riverArt(Y,size){
  }
 }
 function heightAt(a){return cover(a)===3?1:0}
-function sight(a){return (a.tower?880:a.scout?820:a.k===6?590:460)+heightAt(a)*200}
+function sight(a){return (a.tower?880+s.realm.projects[3]*125:a.scout?820:a.k===6?590:460)+heightAt(a)*200}
 function ray(a,b,shot=false){
  let dx=b.x-a.x,dy=b.y-a.y,n=Math.ceil(Math.hypot(dx,dy)/24),wood=0,prev=null
  for(let i=1;i<n;i++){
@@ -755,7 +842,7 @@ function ray(a,b,shot=false){
  return true
 }
 function vision(){
- seen=[new Uint8Array(N*N),new Uint8Array(N*N)]
+ mistDirty=true;seen=[new Uint8Array(N*N),new Uint8Array(N*N)]
  let sources=[new Map(),new Map()]
  function add(a){
  let red=+!!a.red,key=cell(a.x,a.y),q=sources[red],r=sight(a)
@@ -782,15 +869,21 @@ function visible(a){
  let v=seen[a.red?0:1]?.[cell(a.x,a.y)+offset]||0
  return v===2||v===1&&!a.hidden
 }
+const mist=document.createElement('canvas')
+let mistDirty=true
 function fog(X,Y,size){
  if(mode===2)return
- g.fillStyle='#0b1c357e'
- for(let y=Math.max(north/50,Math.floor(Y/50));y<=Math.min(N-1,Math.floor((Y+size)/50));y++){
- let start=-1
- for(let x=0;x<=N;x++){
- if(x<N&&!seen[0][y*N+x]){if(start<0)start=x}
- else if(start>=0){g.fillRect(start*50,y*50,(x-start)*50,50.5);start=-1}
- }}
+ if(mistDirty){
+ mistDirty=false
+ if(mist.width!==N)mist.width=mist.height=N
+ let m=mist.getContext('2d'),pixels=m.createImageData(N,N)
+ for(let i=0;i<N*N;i++){
+ let j=i*4
+ pixels.data[j]=9;pixels.data[j+1]=23;pixels.data[j+2]=41;pixels.data[j+3]=seen[0][i]?0:133
+ }
+ m.putImageData(pixels,0,0)
+ }
+ g.save();g.imageSmoothingEnabled=true;g.drawImage(mist,0,0,span,span);g.restore()
 }
 function prepare(){
  for(let a of [...enemy,...s.p]){relocate(a);a.scout=!a.red&&a.k===4&&cover(a)!==1;a.hidden=cover(a)===1&&!a.scout}
@@ -879,11 +972,19 @@ function drawWalls(){
  g.fillStyle=wood?'#a96a34':'#949ba1';g.fillRect(x+3+i*11,y+5,9,37)
  g.fillStyle=wood?'#f2b869':'#e3e4e6';g.fillRect(x+3+i*11,y+5,9,8)}
  g.fillStyle='#463429';g.fillRect(x,y+27,50,6)
+ if(w.type==='stone'){
+ for(let row=0;row<3;row++)for(let j=0;j<2;j++){
+ g.fillStyle=(row+j)%2?'#8997a2':'#acb9bc';g.fillRect(x+1+j*25,y+1+row*16,23,14)
+ g.fillStyle='#dee0ce';g.fillRect(x+1+j*25,y+1+row*16,23,3)
+ }
+ }else if(wood){
+ for(let j=0;j<4;j++)poly(g,'#edbe76',x+3+j*11,y+6,x+7+j*11,y-4,x+12+j*11,y+6)
+ }
  if(w.type==='fort'){
  if(!mode){g.beginPath();g.arc(x+25,y+25,500,0,7);g.fillStyle='#ffdd7712';g.fill();g.strokeStyle='#ffe29c99';g.lineWidth=3;g.stroke()}
  for(let [r,v,col] of [[52,28,'#261b18'],[47,19,'#92704e'],[47,4,'#f1ce90'],[36,4,'#594439'],[25,4,'#172734']]){
  g.fillStyle=col;g.beginPath();g.arc(x+25,y+v,r,0,7);g.fill()}
- pennant(x+25,y,false,false)
+ roof(x+25,y,30,true);pennant(x+25,y,false,false)
  }
  if(!mode&&unpaid.has(id)){g.fillStyle='#fd2828cf';g.fillRect(x,y,50,50)}
  if(w.h<w.max){g.fillStyle='#f64';g.fillRect(x,y,50*w.h/w.max,5)}
@@ -908,11 +1009,33 @@ function reinforce(limit=Infinity){
  prepare();hud();draw();save();return count
 }
 $('fillSupply').onclick=()=>{let gain=reinforce();$('desc').textContent=gain?'Reinforcements deployed • +'+gain+' soldiers':'No free land here. Paint the remaining supply manually.'}
+function incursion(){
+ if(s.w%5===0)return ['War chief','A heavily armored chief leads a mixed host. Focus fire before the gate falls.',-1]
+ if(s.w===1)return ['Border raid','A mixed host approaches from all sides. Watch the roads and keep archers behind your line.',-1]
+ return [
+ ['Wolf riders','Extra cavalry rush the gaps. Deploy pikes behind chokepoints.',4],
+ ['Iron guard','Shield units resist arrows. Try mages and catapults.',2],
+ ['Longbow bands','Archers gather behind the front line. Use cover and fast riders.',1],
+ ['Ember cult','More mages cast area attacks. Spread formations and time Ward carefully.',5]
+ ][(s.w-2+s.seed%4)%4]
+}
+function briefing(){
+ let [title,hint]=incursion()
+ $('waveName').textContent=title+' • '+enemy.length.toLocaleString()+' enemy squads'
+ $('intel').textContent=hint
+ $('objective').textContent='Bonus • Finish with at least 80% gate health for 25 gold.'
+ $('history').replaceChildren()
+ for(let entry of s.record||[]){
+ let line=document.createElement('div');line.textContent=entry;$('history').append(line)
+ }
+ if(!s.record?.length)$('history').textContent='Complete your first battle to begin the record.'
+}
 function form(n,red,mass=false){
  let p=[],i=0,pattern=red?[0,0,0,4,0,1,0,2,0,3,0,0,1,0,5]:[2,0,0,3,4,1,0,1,5,0,6,0,3,0]
  while(n>0){
  let k=mass?0:pattern[i++%pattern.length]
- if(red&&s.w<3&&k===5)k=0
+ if(red&&i%4===0&&incursion()[2]>=0)k=incursion()[2]
+ if(red&&s.w===1&&k===5)k=0
  if(!red&&prices[k]>n)k=0
  p.push({k,red});n-=red?1:prices[k]
  }
@@ -936,7 +1059,7 @@ function setup(){
  
  boss=s.w%5===0;fx=[];rally=-1;aim=false;$('spell').hidden=true
  enemy=form(Math.min(1500,210+32*(s.w-1)),true)
- biome=regionKind(0);landscape();$('arena').hidden=s.w-1>s.origin;$('arena').selectedIndex=s.map;$('abilities').hidden=true;academy();camera()
+ briefing();biome=regionKind(0);landscape();$('arena').hidden=s.w-1>s.origin;$('arena').selectedIndex=s.map;$('abilities').hidden=true;academy();camera()
  $('report').textContent=(boss?'War chief • ':'')+maps[regionKind(0)][0]+' • '+(3-(s.w-1-s.origin)%3)+' wins to expand • Best '+s.best
  terrainMask();waterMap();$('bridge').hidden=!rivers.length;$('release').hidden=true;$('bridge').classList.remove('active')
  if(!s.p)s.p=form(cap(),false)
@@ -959,6 +1082,9 @@ function setup(){
 }
 $('defend').onclick=()=>{s.o=s.o===1?0:1;$('order').textContent=s.o?'Hold walls':'Advance';save();hud()}
 function hud(){
+ $('bridge').classList.toggle('active',aim==='bridge')
+ $('go').disabled=mode===2||(!mode&&!s.p.length)
+ if(!mode)$('go').textContent=s.p.length?'Start battle':'Deploy troops'
  $('commands').hidden=mode!==1
  $('direct').textContent=beacon>=0?'Recall':aim==='direct'?'Cancel':'Set banner'
  $('direct').classList.toggle('active',beacon>=0||aim==='direct')
@@ -1229,8 +1355,12 @@ function step(dt){
  }
  units=units.filter(a=>a.h>0);fx=fx.filter(f=>f.end>t)
  if(!units.some(a=>a.red)||gate<=0||t>120+depth*110){
- let win=gate>0&&t<=120+depth*110,gain=Math.floor(kills*.7)+(win?35:8);mode=2;for(let w of Object.values(s.realm.walls))delete w.paid;$('bridge').hidden=$('release').hidden=true;s.m+=gain;let collected=yieldGoods(1)
- $('title').textContent=win?'Oakhold secured':gate<=0?'Gate breached':'Overrun';$('loot').textContent=(kills*48)+' orcs defeated · +'+gain+' gold • Harvest '+collected+' • '+breaches+' destroyed, '+lostWalls+' unfunded'
+ let win=gate>0&&t<=120+depth*110,bonus=win&&gate>=80?25:0,gain=Math.floor(kills*.7)+(win?35:8)+bonus
+ s.record??=[]
+ s.record.unshift('Wave '+s.w+' · '+incursion()[0]+' · '+(win?'Won':gate<=0?'Fallen':'Overrun')+' · '+kills+' squads defeated · '+Math.max(0,Math.ceil(gate))+'% gate · +'+gain+' gold')
+ s.record.length=Math.min(10,s.record.length)
+ mode=2;for(let w of Object.values(s.realm.walls))delete w.paid;$('bridge').hidden=$('release').hidden=true;s.m+=gain;let collected=yieldGoods(1)
+ $('title').textContent=win?'Oakhold secured':gate<=0?'Gate breached':'Overrun';$('loot').textContent=(kills*48)+' orcs defeated · +'+gain+' gold'+(bonus?' (25 defense bonus)':'')+' • Harvest '+collected+' • '+breaches+' destroyed, '+lostWalls+' unfunded'
  $('next').textContent=win?'Next wave':'Regroup';$('end').hidden=false
  hud()
  if(win){
@@ -1245,7 +1375,7 @@ function step(dt){
  $('title').textContent='Oakhold has fallen'
  $('loot').textContent=(s.w-1-s.origin)+' victories • '+(depth+1)+' provinces lost. Your army and academy upgrades survive.'
  $('next').textContent='Found a new kingdom'
- s={version:3,w:1,origin:0,best:s.best,map:0,skills:s.skills,l:s.l,m:0,p:[],o:0}
+ s={version:3,record:s.record,w:1,origin:0,best:s.best,map:0,skills:s.skills,l:s.l,m:0,p:[],o:0}
  initRealm();s.p=form(cap(),false);resetPending=true
  }
  save()
@@ -1415,6 +1545,10 @@ function citadel(){
  }
  for(let dx of [-165,165])for(let dy of [-165,165]){
  disc(g,dx+3,dy+7,41,'#493f37');disc(g,dx,dy,39,'#e0caa4');roof(dx,dy-5,34,true)
+ if(s.realm.projects[3]){
+ let X=dx*.76,Y=dy*.76
+ disc(g,X,Y,12,'#3b2d26');disc(g,X,Y,8,'#ff882a');disc(g,X,Y-3,4+Math.sin(mode?t*11:1),'#fff6a8')
+ }
  }
  box(-52,-49,112,112,'#48362888');box(-55,-55,110,110,'#68533e');box(-51,-51,102,102,'#ebd5ab')
  box(-12,34,24,21,'#503627')
@@ -1464,7 +1598,7 @@ function sprite(a,n){
  sprites.set(key,b);return b
 }
 function pennant(x,y,red,chief){
- let h=chief?120:85
+ let h=chief?120:74
  g.fillStyle='#311e14';g.fillRect(x-3,y-h,6,h)
  g.fillStyle=chief?'#ffb637':red?'#a7291c':'#1468a4';g.beginPath();g.moveTo(x,y-h);g.lineTo(x+56,y-h+3);g.lineTo(x+43,y-h+22);g.lineTo(x+56,y-h+41);g.lineTo(x,y-h+37);g.fill()
  g.fillStyle='#fff0b2';g.fillRect(x+15,y-h+9,8,22);g.fillRect(x+9,y-h+15,20,6)
@@ -1513,28 +1647,29 @@ function draw(){
  for(let f of scars){g.fillStyle='#35211560';g.beginPath();g.ellipse(f.x,f.y,f.r*.8,f.r*.68,0,0,7);g.fill()}
  drawWalls()
  let flags=[],counter=0
- if(zoom<2.5&&size<1950){
+ if(size<1100&&size>700){
  g.fillStyle='#110e09a1';g.beginPath()
  for(let u of mode?units:[...enemy,...s.p]){
  if(u.red&&!visible(u))continue
  if(u.x<X-65||u.x>X+size+65||u.y<Y-65||u.y>Y+size+65)continue
- g.moveTo(u.x+42,u.y);g.ellipse(u.x,u.y,42,36,0,0,7)
+ g.moveTo(u.x+26,u.y);g.ellipse(u.x,u.y,26,23,0,0,7)
  }
  g.fill()}
  for(let a of mode?units:[...enemy,...s.p]){
  if(a.red&&!visible(a))continue
  if(a.x<X-72||a.x>X+size+42||a.y<Y-42||a.y>Y+size+42)continue
- let w=a.big?145:a.red?84:69
+ let w=a.big?132:a.red?57:51
  let n=mode?Math.max(1,Math.ceil(48*a.h/a.max)):48
  if(a.chill>t||a.flash>t||(!a.red&&ward>t)){g.fillStyle=a.chill>t?'#86e9ff99':a.flash>t?'#ffb867bb':'#94aaff55';g.beginPath();g.arc(a.x,a.y,w*.5,0,7);g.fill()}
  let y=a.y+(mode===1?Math.sin(t*12+a.x)*1.7:0)
  if(showRoute===2)g.globalAlpha=.28
- if(w*scale<40&&!a.big){
- let r=a.red?17:15
+ if(w*scale<62&&!a.big){
+ let r=a.red?18:16
  g.fillStyle=a.red?'#4d1b15':'#122a3c';g.fillRect(a.x-r-2,y-r-2,2*r+4,2*r+4)
  g.fillStyle=a.red?'#dc5832':'#27749d';g.fillRect(a.x-r,y-r,2*r,2*r)
  g.fillStyle=a.red?'#c2df59':colors[a.k]
  for(let j=0;j<3;j++)for(let i=0;i<3;i++)if((j*3+i)*48<n*9)g.fillRect(a.x-r+1+i*r*.67,y-r+1+j*r*.67,r*.49,r*.46)
+ if(a.flash>t){g.fillStyle='#ffdb91cc';g.fillRect(a.x-r,y-r,r*2,r*2)}
  }else g.drawImage(sprite(a,n),a.x-w/2,y-w/2,w,w)
  if(showRoute===2){g.globalAlpha=1;continue}
  if(a.scout||a.big||(++counter%42===0&&!mode))flags.push(a)
