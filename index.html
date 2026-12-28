@@ -1,0 +1,137 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name=theme-color content="#0a161e"><meta name=apple-mobile-web-app-capable content=yes><title>Legionfall</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:620px;background:#09141d;color:#edf7fa;font:14px system-ui;padding:max(12px,env(safe-area-inset-top)) 12px max(20px,env(safe-area-inset-bottom));font-variant-numeric:tabular-nums}header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px 0}header{margin:0 0 14px}strong{letter-spacing:2px;font-size:19px}i{font-style:normal;color:#63f3cc}b{color:#ffcf78}small{display:block;color:#adc0ce;font-size:12px;margin-top:3px}button{border:1px solid #324753;border-radius:11px;background:#152733;color:inherit;min-height:45px;font:bold 13px system-ui;flex:1;padding:6px 2px;touch-action:manipulation;cursor:pointer}button.active{border-color:#56edc3;background:#164438}button:disabled{opacity:.48}#go{background:#63f3cc;color:#082423;font-size:16px;flex:2}canvas{width:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none;border-radius:14px;background:#102530}article{position:relative}aside{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#07121ac9;border-radius:14px}h2{margin:0}aside button{margin-top:15px;padding:10px 30px}p{font-size:12px;line-height:1.5;color:#a9bfcc;margin:7px 0}hr{border:0;border-top:1px solid #253945;margin:15px 0}#shop button{font-size:12px}#shop b{display:block;margin-top:4px}#reset{width:100%;background:none;color:#9daeb9} [hidden]{display:none!important}#bar{height:4px;background:#ff776c;margin-bottom:8px}#fill{height:100%;background:#63f3cc} @media(orientation:landscape) and (max-height:520px){body{max-width:none;display:grid;grid-template-columns:44% 54%;gap:2%}article{max-width:85vh;margin:auto}main{position:sticky;top:4px;align-self:start}header{margin:0}canvas{max-height:76vh;object-fit:fill}}
+</style>
+<main><header><strong>LEGION<i>FALL</i></strong><span id=wave></span><b id=gold></b></header>
+<section><i id=allies></i><span id=phase></span><span id=foes style="color:#ff867e"></span></section><div id=bar><div id=fill></div></div>
+<article><canvas id=map width=1000 height=1000></canvas><aside id=end hidden><h2 id=title></h2><p id=loot></p><button id=next>Continue</button></aside></article></main>
+<div><nav><button id=speed>1× speed</button><button id=go>Start battle</button><button id=rally hidden>Rally</button></nav>
+<div id=setup><section><span id=supply></span><i id=tip></i></section>
+<nav id=types><button>● Infantry<small>1 supply</small></button><button>◆ Archer<small>2 supply</small></button><button>■ Guard<small>3 supply</small></button><button>Erase<small>Refund</small></button></nav>
+<nav><button id=auto>Auto deploy</button><button id=clear>Clear</button><button id=order>Advance</button></nav>
+<p>Drag across the lower half to place troops. Clear the formation to start fresh. Guards absorb hits while archers fire from behind.</p>
+<hr><section>Army upgrades <small>Permanent on this device</small></section><nav id=shop></nav><button id=reset>Reset campaign</button></div>
+<p id=help hidden>Rally once per battle for 5 seconds of extra damage (+60%).</p><p id=warning></p></div>
+<script>
+const $=id=>document.getElementById(id),c=$('map'),g=c.getContext('2d'),key='legionfall.mobile.1'
+let s={w:1,m:0,l:[0,0,0],p:null,o:0},enemy=[],units=[],fx=[],mode=0,tool=0,drag=false,speed=1,pause=false,t=0,rally=-1,kills=0
+try{s=JSON.parse(localStorage.getItem(key))||s}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{$('warning').textContent='Storage unavailable. Progress lasts until you close the page.'}}
+const cap=()=>Math.min(300,60+15*s.l[0]),cost=()=>s.p.reduce((n,a)=>n+a.k+1,0)
+function form(n,red){
+ let p=[],i=0,counts=[0,0,0],cols=Math.min(20,Math.ceil(Math.sqrt(n)*1.55))
+ while(n>0){
+ let k=i%7===0&&n>=3?2:i%3===1&&n>=2?1:0
+ let j=counts[k]++,row=Math.floor(j/cols),col=j%cols
+ let x=250+Math.ceil(col/2)*(col%2?-1:1)*20,y=[316,422,272][k]+row*17
+ p.push({x,y:red?500-y:y,k,red});n-=k+1;i++
+ }return p
+}
+function select(i){tool=i;Array.from($('types').children).forEach((b,j)=>b.classList.toggle('active',i===j))}
+Array.from($('types').children).forEach((b,i)=>b.onclick=()=>select(i))
+function setup(){
+ mode=0;enemy=form(Math.min(300,40+12*(s.w-1)),true)
+ if(!s.p)s.p=form(cap(),false)
+ $('setup').hidden=$('end').hidden=false;$('end').hidden=true;$('help').hidden=$('rally').hidden=true
+ $('go').textContent='Start battle';$('order').textContent=['Advance','Hold 8s','Flank'][s.o]
+ $('shop').replaceChildren()
+ s.l.forEach((lv,i)=>{
+ let b=document.createElement('button'),price=45+lv*40,max=i===0&&cap()>=300
+ b.innerHTML=['+15 supply','+12% attack','+12% health'][i]+'<small>Level '+lv+'</small><b>'+(max?'MAX':'✦ '+price)+'</b>'
+ b.disabled=max||s.m<price;b.onclick=()=>{s.m-=price;s.l[i]++;setup()};$('shop').append(b)
+ });save();hud();draw()
+}
+function hud(){
+ let a=mode?units.filter(u=>!u.red).length:s.p.length,e=mode?units.length-a:enemy.length
+ $('allies').textContent=a+' allies';$('foes').textContent=e+' enemies';$('fill').style.width=100*a/(a+e||1)+'%'
+ $('wave').textContent='Battle '+s.w;$('gold').textContent='✦ '+s.m
+ $('phase').textContent=mode===2?'Finished':mode?pause?'Paused':Math.floor(t)+'s':'Deploy'
+ $('supply').textContent=cost()+' / '+cap()+' supply';$('tip').textContent=cost()===cap()?'Formation full':'Paint below the line'
+ $('go').disabled=!s.p.length||mode===2;$('rally').disabled=rally>=0
+ $('rally').textContent=rally<0?'Rally':rally>t?'⚡ '+Math.ceil(rally-t)+'s':'Used'
+}
+function paint(e){
+ if(!drag||mode)return
+ let r=c.getBoundingClientRect(),x=(e.clientX-r.left)*500/r.width,y=(e.clientY-r.top)*500/r.height
+ if(y<250)return
+ if(tool===3)s.p=s.p.filter(a=>Math.hypot(x-a.x,y-a.y)>26)
+ else for(let [dx,dy] of [[0,0],[18,0],[-18,0],[0,18],[0,-18]]){
+ let X=x+dx,Y=y+dy
+ if(X<10||X>490||Y<262||Y>490||cost()+tool+1>cap()||s.p.some(a=>Math.hypot(X-a.x,Y-a.y)<17))continue
+ s.p.push({x:X,y:Y,k:tool,red:false})
+ }hud();draw()
+}
+c.onpointerdown=e=>{if(!mode){drag=true;c.setPointerCapture(e.pointerId);paint(e)}}
+c.onpointermove=paint;c.onlostpointercapture=()=>{drag=false;save()}
+$('auto').onclick=()=>{s.p=null;setup()};$('clear').onclick=()=>{s.p=[];setup()}
+$('order').onclick=()=>{s.o=(s.o+1)%3;setup()}
+$('speed').onclick=()=>{speed=speed===4?1:speed*2;$('speed').textContent=speed+'× speed'}
+$('reset').onclick=()=>{if(confirm('Erase your army and campaign?')){s={w:1,m:0,l:[0,0,0],p:null,o:0};setup()}}
+$('next').onclick=setup
+$('rally').onclick=()=>{if(mode===1&&rally<0){rally=t+5;hud()}}
+$('go').onclick=()=>{
+ if(mode===1){pause=!pause;$('go').textContent=pause?'Resume':'Pause';hud();return}
+ if(mode||!s.p.length)return
+ save();mode=1;pause=false;t=kills=0;rally=-1;fx=[]
+ units=[...s.p,...enemy].map(a=>({...a,h:[44,24,130][a.k]*(a.red?1+.04*Math.max(0,s.w-15):1+.12*s.l[2]),cd:Math.random()*.5,wing:a.x<250?35:465}))
+ $('setup').hidden=true;$('rally').hidden=$('help').hidden=false;$('go').textContent='Pause';hud()
+}
+function step(dt){
+ t+=dt;let teams=[[],[]],grid=new Map()
+ for(let a of units){teams[+a.red].push(a);let k=Math.floor(a.x/20)+32*Math.floor(a.y/20);a.cell=k;if(!grid.has(k))grid.set(k,[]);grid.get(k).push(a)}
+ for(let a of units){
+ if(a.h<=0)continue
+ let b,d=Infinity
+ for(let o of teams[+!a.red]){if(o.h<=0)continue;let z=(a.x-o.x)**2+(a.y-o.y)**2;if(z<d){b=o;d=z}}
+ if(!b)continue
+ a.cd-=dt;d=Math.sqrt(d)
+ if(d<=[17,123,19][a.k]){
+ if(a.cd<=0){
+ a.cd=[.62,1.05,.9][a.k];b.h-=[8,8,13][a.k]*(a.red?1+.03*Math.max(0,s.w-15):(1+s.l[1]*.12)*(rally>t?1.6:1))
+ b.flash=t+.1;if(b.h<=0&&b.red)kills++
+ if(a.k===1)fx.push({x:a.x,y:a.y,X:b.x,Y:b.y,end:t+.15,red:a.red})
+ }
+ }else if(a.red||s.o!==1||t>8||d<70){
+ let flank=!a.red&&s.o===2&&t<3&&d>60,dx=(flank?a.wing:b.x)-a.x,dy=(flank?215:b.y)-a.y,v=dt*[40,30,27][a.k]/(Math.hypot(dx,dy)||1)
+ a.x+=dx*v;a.y+=dy*v
+ }
+ for(let k of [-33,-32,-31,-1,0,1,31,32,33])for(let o of grid.get(a.cell+k)||[]){
+ if(o===a)continue
+ let dx=a.x-o.x,dy=a.y-o.y,z=dx*dx+dy*dy
+ if(z<169){let f=.3*(13/(Math.sqrt(z)||1)-1);a.x+=dx*f;a.y+=dy*f}
+ }
+ a.x=Math.max(8,Math.min(492,a.x));a.y=Math.max(8,Math.min(492,a.y))
+ }
+ units=units.filter(a=>a.h>0);fx=fx.filter(f=>f.end>t)
+ let left=units.some(a=>!a.red),right=units.some(a=>a.red)
+ if(!left||!right||t>90){
+ let win=left&&!right,gain=kills*2+(win?35:8);mode=2;s.m+=gain
+ $('title').textContent=win?'Victory':left?'Time expired':'Defeat';$('loot').textContent=kills+' defeated · +'+gain+' gold'
+ $('next').textContent=win?'Next battle':'Regroup';$('end').hidden=false
+ hud();if(win)s.w++;save()
+ }
+}
+function draw(){
+ g.setTransform(2,0,0,2,0,0);g.fillStyle='#122631';g.fillRect(0,0,500,500)
+ if(!mode){g.fillStyle='#11403e';g.fillRect(0,250,500,250);g.fillStyle='#302630';g.fillRect(0,0,500,250)}
+ g.strokeStyle='#ffffff0c';g.lineWidth=1;g.beginPath()
+ for(let i=0;i<=500;i+=25){g.moveTo(i,0);g.lineTo(i,500);g.moveTo(0,i);g.lineTo(500,i)}g.stroke()
+ for(let r of [38,46,108]){g.beginPath();g.arc(250,250,r,0,7);g.stroke()}
+ g.setLineDash([6,6]);g.strokeStyle='#abc9ca66';g.beginPath();g.moveTo(0,250);g.lineTo(500,250);g.stroke();g.setLineDash([])
+ for(let a of mode?units:[...enemy,...s.p]){
+ g.save();g.translate(a.x,a.y);g.fillStyle=a.flash>t?'white':(a.red?['#ff796e','#ffbd70','#ee4665']:['#59eac4','#86c1ff','#cea6ff'])[a.k]
+ g.strokeStyle='#071823';g.lineWidth=1.5;g.beginPath()
+ if(!a.k)g.arc(0,0,6,0,7);else{if(a.k===1)g.rotate(.785);let r=a.k===1?5:8;g.rect(-r,-r,2*r,2*r)}
+ g.fill();g.stroke();g.fillStyle='#06182099';g.fillRect(-3,a.red?1:-3,6,2);g.restore()
+ }
+ for(let f of fx){g.strokeStyle=f.red?'#ffc69b':'#afe6ff';g.beginPath();g.moveTo(f.x,f.y);g.lineTo(f.X,f.Y);g.stroke()}
+ if(mode===1&&rally>t){g.lineWidth=6;g.strokeStyle='#ffd079';g.strokeRect(0,0,500,500)}
+}
+let last=0,acc=0
+function frame(now){
+ if(mode===1&&!pause){acc+=Math.min(.06,(now-last)/1000)*speed;while(acc>=1/30&&mode===1){step(1/30);acc-=1/30}draw();if(mode===1)hud()}
+ last=now;requestAnimationFrame(frame)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode===1&&!pause)$('go').click()})
+select(0);setup();requestAnimationFrame(frame)
+</script></html>
