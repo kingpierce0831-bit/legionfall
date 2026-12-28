@@ -32,15 +32,35 @@ button:active{transform:translateY(1px)}button.active,#types button.active,#tabs
 #end{background:#111819bd}#title{font:700 28px Georgia;color:var(--gold)}
 @media(orientation:landscape) and (max-height:520px){body{max-width:none;grid-template-columns:45% 53%;gap:2%;padding:4px 8px}main{top:0}article{max-width:calc(100dvh - 142px)}#report{margin:2px 0}header{margin:0}#crest{height:20px}#lens button{min-height:32px}#travel{margin:0}main:has(#travel:not([hidden])) article{max-width:calc(100dvh - 182px)}}
 @media(min-width:950px) and (min-height:521px){body{max-width:1190px;display:grid;grid-template-columns:58% 40%;gap:2%;padding:18px}main{position:sticky;top:12px;align-self:start}article{max-width:calc(100dvh - 205px);margin:auto}}
+#village{width:min(98vw,560px);padding:12px;background:#101d21;max-height:96dvh;border-color:#aa8c55}
+#village section{margin:4px 0 8px}#settlement{width:100%;border:1px solid #aa955e;cursor:pointer;touch-action:manipulation;image-rendering:pixelated}
+#ledger{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:7px 0}
+#ledger div{background:#213135;border-radius:6px;padding:6px;text-align:center;font-size:12px;color:#e5d4b4}
+#ledger b{font-size:15px;color:#fff0ce}#ledger small{color:#9cddb1;font-size:11px}
+#village #labor,#harvestTime{font-size:12px}#village #plans button{padding:8px 4px;min-height:50px}
+#expand{background:linear-gradient(#735737,#47331e);border-color:#ab864e;width:100%;color:#ffdf96}
+#village #meal{margin-top:8px}#feedback{color:#efcb85;font-size:12px;min-height:15px}
+#fillSupply{flex:0 0 auto;padding:5px 10px;min-height:36px;background:#274336}
+#logistics,#supply{color:#ffdc92;font-size:13px}#logistics{min-height:18px;margin:7px 0}
+#tip{font-size:11px}#stage{font:12px system-ui;color:#e9cb93}#lotname{color:#ffd484}#village small{line-height:1.3}
+#village details{margin:6px 0}#village summary{font-size:12px}
+#village #plans button:disabled,#expand:disabled{opacity:.73}
 </style>
 <main><header><strong><svg id=crest viewBox="0 0 30 36"><path fill="#936332" stroke="#ffda88" d="M2 4L15 1 28 4V20Q27 27 15 35 3 27 2 20Z"/><path fill="#162b38" d="M5 6L15 4 25 6V19Q24 26 15 31 6 26 5 19Z"/><path fill="#ffdf95" d="M14 7h2v9h6v3h-6v8h-2v-8H8v-3h6Z"/></svg>LEGION<i>FALL</i></strong><span id=wave></span><b id=gold></b></header>
 <section><i id=allies></i><span id=phase></span><span id=foes style="color:#ff867e"></span></section><div id=bar><div id=fill></div></div>
 <select id=arena aria-label="Battlefield"><option>Wild frontier</option><option>Thornwood</option><option>Frostwater</option><option>Ember Canyon</option><option>Golden Delta</option></select><nav id=travel><button id=north>↑ Frontier</button><button id=region>Oakhold</button><button id=home>Keep ↓</button></nav><div id=report></div><article><canvas id=map width=1000 height=1000></canvas><span id=gate></span><aside id=end hidden><h2 id=title></h2><p id=loot></p><button id=next>Continue</button></aside></article><nav id=lens><button id=minus>−</button><button id=view>1×</button><button id=plus>+</button><button id=path>Routes</button><button id=pan>Pan</button></nav></main>
 <div><nav><button id=speed>1× speed</button><button id=go>Start battle</button><button id=rally hidden>Rally</button><button id=spell hidden>Meteor</button></nav>
 <nav id=tactics><button id=bridge hidden>Bridge tools</button><button id=release hidden>Spring ambush</button></nav><nav id=abilities hidden><button id=ice>Frost</button><button id=heal>Mend</button><button id=shield>Ward</button><button id=fix>Repair</button></nav><div id=setup><div id=realm><section><b id=stock></b><button id=town>Kingdom</button></section><nav><button id=wood>Palisade</button><button id=stone>Stone wall</button><button id=fort>Tower</button><button id=erase>Remove</button><button id=undo>Undo</button></nav><p id=wallhint></p><button id=defend style="width:100%">Order army to hold walls</button></div>
-<dialog id=village><section><strong>OAKHOLD</strong><button id=leave>Done</button></section><b id=stores></b><p id=income></p><section><i id=labor></i><small>Choose a plot to build</small></section><div id=lots></div><div id=plans></div><button id=meal></button><p>Harvest every minute and after each battle. Up to 15 minutes accrue while away. One worker runs each production building. Cottages house two workers per level.</p><p>Rations spend 15 food per battle for +20% troop health while enabled. Wall prices increase every 60 sections. Destroyed sections are lost. Survivors recover after battle.</p></dialog><section><span id=supply></span><i id=tip></i></section>
+<dialog id=village><section><div><strong>OAKHOLD</strong><div id=stage></div></div><button id=leave>Done</button></section>
+<canvas width=680 height=472 id=settlement aria-label="Oakhold. Tap a building to upgrade it or a plus to build."></canvas>
+<div id=ledger></div><section><i id=labor></i><span id=harvestTime></span></section>
+<section><b id=lotname></b><small>Tap a plot or +</small></section>
+<div id=plans></div><p id=feedback role=status></p>
+<button id=expand></button><button id=meal></button>
+<details><summary>How production and expansion work</summary><p>Each working building employs one villager. Cottages house two more per level. Harvest every minute and after battles, with up to 15 minutes of catch-up. Provinces add production. Rations cost 15 food per battle for +20% troop health. Each district adds 30 army supply for this kingdom. Train upgrades survive defeat. You keep the last producer of each resource.</p></details></dialog>
+<section><span id=supply></span><i id=tip></i><button id=fillSupply>Fill ranks</button></section>
 <button id=muster style="width:100%;margin-top:6px" hidden>Move formation to frontier ↑</button><nav id=types></nav><p id=desc></p><nav><button id=auto>Auto deploy</button><button id=mass>Militia</button><button id=clear>Clear</button><button id=order>Advance</button></nav>
-<p><b>Scouting</b> • Riders detect hidden units at 410 range. Towers see farther and detect hidden enemies within 260. Regular troops detect them within 105. Fog hides units, not terrain. Blue rivers block movement. Use Bridge tools on Frostwater or Golden Delta to add a crossing or demolish an existing one. Light stone fords remain passable at reduced speed.</p><p><b>Ambush</b> • Cycle Advance to Ambush. Woodland troops wait for Spring ambush or close contact. Green marks mean concealed, orange means detected. Stationary troops hide after 2s in woods. Attacking reveals them for 4s. Striking from concealment adds 60% damage for 3s. Deploy riders in open terrain as scouts or in the woods as ambush cavalry. Uphill movement costs stamina and slows tired battalions. Cliffs and thick woods block sight and shots.</p><p>Towers fire at up to four targets inside the range circle. Leave three sections between towers. Tap Routes to preview five possible paths. Yellow bars mark an active ambush bonus. Red dots show where your walls force a breach. Wall off the rocky pass, then choose Hold walls. Three victories unlock another northern province. Losing the gate resets your kingdom, gold and land. Army and academy upgrades survive. Use Hold walls to keep defenders behind fortifications. Advance lets your troops pass through. Drag below the line to deploy. Pinch or use + to zoom. Pan to scout, tap the zoom level to reset. Each battalion represents 48 soldiers.</p><p id=terrain></p><p>Woods reduce arrow damage by 55% for both armies and slow movement by 20%. Gold ridges add 200 sight and increase ranged damage and range by 25%.</p><hr><section>Army upgrades <small>Permanent on this device</small></section><nav id=shop></nav><section>War academy <small>5 ranks per skill</small></section><div id=academy></div><button id=reset>Reset campaign</button></div>
+<p><b>Scouting</b> • Riders detect hidden units at 410 range. Towers see farther and detect hidden enemies within 260. Regular troops detect them within 105. Fog hides units, not terrain. Blue rivers block movement. Use Bridge tools on Frostwater or Golden Delta to add a crossing or demolish an existing one. Light stone fords remain passable at reduced speed.</p><p><b>Ambush</b> • Cycle Advance to Ambush. Woodland troops wait for Spring ambush or close contact. Green marks mean concealed, orange means detected. Stationary troops hide after 2s in woods. Attacking reveals them for 4s. Striking from concealment adds 60% damage for 3s. Deploy riders in open terrain as scouts or in the woods as ambush cavalry. Uphill movement costs stamina and slows tired battalions. Cliffs and thick woods block sight and shots.</p><p>Towers fire at up to four targets inside the range circle. Leave three sections between towers. Tap Routes to preview five possible paths. Yellow bars mark an active ambush bonus. Red dots show where your walls force a breach. Wall off the rocky pass, then choose Hold walls. Three victories unlock another northern province. Losing the gate resets your kingdom, gold and land. Army and academy upgrades survive. Use Hold walls to keep defenders behind fortifications. Advance lets your troops pass through. Drag below the line to deploy. Pinch or use + to zoom. Pan to scout, tap the zoom level to reset. Each battalion represents 48 soldiers.</p><p id=terrain></p><p>Woods reduce arrow damage by 55% for both armies and slow movement by 20%. Gold ridges add 200 sight and increase ranged damage and range by 25%.</p><hr><section>Army upgrades <small>Permanent on this device</small></section><div id=logistics role=status></div><nav id=shop></nav><section>War academy <small>5 ranks per skill</small></section><div id=academy></div><button id=reset>Reset campaign</button></div>
 <p id=help hidden>Tap Meteor or Frost, then tap a target. Frost slows enemies for 7s. Mend heals 35% across your army. Ward halves incoming damage for 6s. Repair restores 30 gate health. Rally gives +60% attack for 5s.</p><p id=warning></p></div>
 <script>
 const $=id=>document.getElementById(id),c=$('map'),g=c.getContext('2d'),key='legionfall.mobile.1'
@@ -94,7 +114,7 @@ function wrap(from,to,id){
 }
 let armyPanel=wrap($('village').nextElementSibling,$('clear').parentElement,'armyPanel')
 let manual=wrap(armyPanel.nextElementSibling,$('terrain').nextElementSibling,'guide')
-let upgrades=wrap($('shop').previousElementSibling,$('academy'),'upgrades')
+let upgrades=wrap($('logistics').previousElementSibling,$('academy'),'upgrades')
 let book=document.createElement('dialog');book.id='book'
 book.innerHTML='<section><strong>Field manual</strong><button id="closeBook">Done</button></section><h3>Choose your starting region</h3>'
 document.body.append(book);book.append($('arena'),manual,$('reset'))
@@ -164,47 +184,178 @@ function yieldGoods(n){
 function harvest(){
  if(resetPending)return
  let r=s.realm,n=Math.floor((Date.now()-r.last)/60000)
- if(n>0){yieldGoods(Math.min(n,15));r.last+=n*60000;save();kingdom()}
+ if(n>0){yieldGoods(Math.min(n,15));r.last+=n*60000;save();kingdom();message('Harvest collected • '+stockText(rates().slice(0,3).map((q,i)=>(q+frontierYield()[i])*Math.min(n,15))))}
 }
 function pay(cost,sign=1){s.realm.stock.forEach((v,i)=>s.realm.stock[i]-=sign*cost[i])}
 function afford(cost){return cost.every((x,i)=>s.realm.stock[i]>=x)}
 function stockText(values){return values.map((v,i)=>v?goods[i]+' '+v:'').filter(Boolean).join(' · ')}
-function buildingIcon(k){
- let art='',box=(x,y,w,h,col)=>art+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+col+'"/>'
- if(k<0)return '+'
- box(1,20,38,5,'#253a29')
- if(k===0){
- for(let x of [8,18,29]){
- box(x,12,3,11,'#aa7134')
- for(let j=0;j<4;j++)box(x-6+2*j,14-j*4,15-4*j,5,['#247655','#359864','#6abd71','#9dd376'][j])}
- for(let y of [18,22]){box(17,y,18,3,'#bb8141');box(17,y,4,3,'#ffcf7c')}
- }else if(k===1){
- for(let i=0;i<5;i++){let h=[9,15,21,14,6][i];box(2+i*7,23-h,7,h,'#74818c');box(2+i*7,23-h,7,4,'#b9cad0')}
- box(12,12,14,11,'#273039');box(10,10,18,3,'#d9954d');for(let x of [11,24])box(x,13,3,10,'#986039')
- }else if(k===2){
- box(1,7,38,17,'#9a6532')
- for(let x=3;x<38;x+=6)for(let y=6;y<23;y+=6){box(x,y,2,5,'#f3bc3f');box(x-1,y,4,2,'#ffe995')}
- }else{
- box(7,10,26,13,'#f4ca8d');box(26,2,4,10,'#b9aea0')
- for(let i=0;i<6;i++)box(3+i*3,11-i*2,34-i*6,2,i<2?'#9b4029':'#df6937')
- box(16,15,7,8,'#703e29');for(let x of [9,26])box(x,15,5,4,'#57748c')
+const land=$('settlement'),ink=land.getContext('2d')
+let layout=[],townFrame=0
+const stages=['Hamlet','Village','Town','City','Citadel']
+const tier=()=>Math.sqrt(s.realm.plots.length)-3
+function plotCoords(i){
+ let ring=Math.floor(Math.sqrt(i)),pos=i-ring*ring
+ return pos<=ring?[pos,ring]:[ring,pos-ring-1]
+}
+function paintTown(ms){
+ let r=s.realm,n=Math.sqrt(r.plots.length),u=304/n,v=u*.49,time=ms*.001
+ let state=27891,rand=()=>((state=(1664525*state+1013904223)>>>0)/4294967296)
+ function rect(x,y,w,h,c){ink.fillStyle=c;ink.fillRect(Math.round(x),Math.round(y),w,h)}
+ function poly(pts,c){ink.beginPath();for(let [x,y] of pts)ink.lineTo(x,y);ink.closePath();ink.fillStyle=c;ink.fill()}
+ function oval(x,y,w,h,c){ink.beginPath();ink.ellipse(x,y,w,h,0,0,Math.PI*2);ink.fillStyle=c;ink.fill()}
+ function tile(x,y,w,h,c){poly([[x-w,y],[x,y-h],[x+w,y],[x,y+h]],c)}
+ function tree(x,y,d){
+ oval(x+d*.2,y,d*.48,d*.14,'#122e2a88');rect(x-d*.06,y-d*.42,d*.12,d*.45,'#664b33')
+ for(let i=0;i<3;i++){let w=d*(.46-.08*i),Y=y-d*(.1+i*.23)
+ poly([[x-w,Y],[x,Y-d*.68],[x+w,Y]],[ '#163f33','#256147','#41855a'][i])
+ poly([[x-w,Y],[x,Y-d*.68],[x-.05*d,Y-.07*d]],['#27664b','#428559','#8eaf5b'][i])}
  }
- return '<svg viewBox="0 0 40 26" width="48" height="31" shape-rendering="crispEdges">'+art+'</svg>'
+ function house(x,y,d,roof='#ad4b32',stone=false){
+ let h=d*.74
+ oval(x+d*.17,y,d*.85,d*.28,'#49392265')
+ rect(x-d*.54,y-h,d*1.08,h,stone?'#cfc8af':'#f4d5a1');rect(x+d*.16,y-h,d*.4,h,stone?'#878983':'#a07252')
+ rect(x+d*.27,y-h*1.5,d*.13,h*.65,'#6c5140')
+ poly([[x-d*.68,y-h],[x-d*.2,y-h-d*.5],[x+d*.21,y-h]],'#f9dea3')
+ poly([[x-d*.2,y-h-d*.5],[x+d*.28,y-h-d*.5],[x+d*.69,y-h],[x+d*.17,y-h]],roof)
+ poly([[x-d*.74,y-h],[x-d*.22,y-h-d*.59],[x+d*.26,y-h],[x+d*.13,y-h],[x-d*.21,y-h-d*.39],[x-d*.58,y-h]],'#6c3527')
+ rect(x-d*.35,y-h*.65,d*.27,h*.65,'#563d31');rect(x+d*.26,y-h*.78,d*.18,h*.32,'#49322d')
+ rect(x+d*.29,y-h*.76,d*.1,h*.22,'#ffdb71')
+ }
+ function tower(x,y,w,h){
+ rect(x-w/2,y-h,w,h,'#d1ccbb');rect(x+w*.13,y-h,w*.37,h,'#8f8b83')
+ rect(x-w*.58,y-h,w*1.16,w*.18,'#e7dcc3')
+ for(let i=0;i<3;i++)rect(x-w*.55+i*w*.43,y-h-w*.19,w*.26,w*.27,'#efe1c6')
+ rect(x-w*.19,y-h*.67,w*.13,w*.4,'#343947')
+ }
+ function flag(x,y,d){
+ rect(x,y-d,2,d,'#573526');let a=Math.sin(time*3)*3
+ poly([[x+1,y-d],[x+d*.72,y-d+a],[x+d*.52,y-d*.81],[x+d*.7,y-d*.61+a],[x+1,y-d*.6]],'#c9362b');rect(x+5,y-d+4,5,6,'#ffdb75')
+ }
+ function person(x,y,j){
+ let step=Math.sin(time*9+j)
+ oval(x+2,y,6,2,'#44321575');rect(x-3,y-4,2,4+step*2,'#362433');rect(x+1,y-4,2,4-step*2,'#362433')
+ rect(x-4,y-11,8,8,['#b7352b','#28639a','#fbba45','#7a4986'][j%4]);rect(x-3,y-16,6,6,'#ffd594');rect(x-4,y-17,8,3,'#54362e')
+ }
+ function pos(i,j){return [340+(i-j)*u,119+(1+i+j)*v]}
+ ink.setTransform(1,0,0,1,0,0)
+ rect(0,0,680,472,'#375e40')
+ for(let j=0;j<700;j++){let x=rand()*680,y=rand()*472;oval(x,y,20*rand(),7,rand()<.5?'#82a44e27':'#12332f29')}
+ for(let y=0;y<472;y+=3){
+ let x=470+180*Math.cos(y*.009)+y*.025
+ if(y<218)x=678-y*.65+Math.sin(y*.023)*17
+ else x=536+(y-218)*.7+Math.sin(y*.023)*17
+ rect(x-6,y,92,4,'#b59768');rect(x,y,78,4,'#4a9da3');rect(x+9,y,61,4,'#337f92')
+ if(y%18===0)rect(x+13+14*Math.sin(time*1.8+y),y,21,2,'#aedacf')
+ }
+ for(let j=0;j<195;j++){
+ let x=rand()*680,y=rand()*460
+ if((Math.abs(x-340)+Math.abs(y-267)*2)>322&&(x<495||y<95&&x<560||x>655||y>380))tree(x,y,16+rand()*32)
+ }
+ tile(340,274,310,154,'#553f2b');tile(340,267,310,154,'#dfb372')
+ let level=r.plots.reduce((a,b)=>a+(b?1+Math.floor(b/10):0),0),keep=Math.min(4,Math.floor(level/5)+tier())
+ for(let i=-1;i<=1;i+=2){
+ for(let j=0;j<keep;j++)house(340+i*(84+j*32),121+j*11,24,'#9d4832')
+ }
+ rect(277,78,126,56,'#c6b897');rect(284,90,112,5,'#887960')
+ if(keep>0){tower(340,115,46,63);poly([[307,52],[340,17],[373,52]],'#355475')}
+ for(let i of [-1,1]){tower(340+i*57,138,33,47+keep*5);if(keep>=2)poly([[258+57*(i+1),89-keep*5],[283+57*(i+1),54-keep*5],[307+57*(i+1),89-keep*5]],'#38597f')}
+ rect(319,101,42,38,'#493a34');oval(340,104,21,15,'#493a34');rect(326,101,28,31,'#745037')
+ flag(283,85-keep*5,34);flag(397,85-keep*5,34)
+ layout=r.plots.map((slot,id)=>{let [a,b]=plotCoords(id),[x,y]=pos(a,b);return {x,y,slot,id}})
+ for(let lot of layout){
+ let {x,y,id,slot}=lot
+ tile(x,y,u-3,v-1.5,id===selected?'#fff19a':'#ac834e')
+ tile(x,y,u-8,v-4,slot?'#769442':'#819f54')
+ for(let i=0;i<12;i++)rect(x+(rand()-.5)*u,y+(rand()-.5)*v,4,3,i%2?'#55743a':'#acba62')
+ if(!slot){rect(x-8,y-2,16,4,'#faf1b2');rect(x-2,y-8,4,16,'#faf1b2')}
+ }
+ for(let {x,y,slot,id} of [...layout].sort((a,b)=>a.y-b.y)){
+ if(!slot)continue
+ let kind=slot%10-1,lv=1+Math.floor(slot/10)
+ ink.save();ink.translate(x,y);let scale=u/100;ink.scale(scale,scale)
+ if(kind===0){
+ for(let i=0;i<4+lv;i++)tree(-42+i*13,5-Math.abs(2-i)*3,34+i%3*9)
+ house(16,17,26+lv*4,'#8c5237')
+ for(let i=0;i<lv+1;i++){rect(-37,8+i*6,27,5,'#72432c');oval(-10,10+i*6,3,3,'#f9cf89')}
+ }else if(kind===1){
+ for(let i=0;i<6;i++){let X=i*13-36,h=18+Math.sin(i*.68)*19+lv*6
+ poly([[X-11,7],[X-6,-h],[X+8,-h*.8],[X+14,7]],'#6a7274')
+ poly([[X-11,7],[X-6,-h],[X+3,-h*.85],[X+2,6]],'#aab3ae')}
+ rect(-16,-15,32,29,'#24252b');rect(-21,-19,42,6,'#af753d')
+ for(let i of [-1,1])rect(i*16-3,-15,6,30,'#956033')
+ for(let i=0;i<lv;i++){rect(24+8*i,9-i*5,12,10,'#675443');rect(24+8*i,6-i*5,12,5,'#d2caba')}
+ }else if(kind===2){
+ tile(0,0,76,34,'#90622c')
+ for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++)if(Math.abs(i)+Math.abs(j)<5){
+ rect(i*14-4,j*7-3,10,6,'#dca131');rect(i*14-4,j*7-4,10,3,'#ffe871')}
+ house(19,2,25,'#c45932')
+ if(lv>=2){
+ rect(-33,-34,18,45,'#ffe8ae');ink.save();ink.translate(-24,-32);ink.rotate(time*.9)
+ for(let i=0;i<4;i++){ink.rotate(Math.PI/2);rect(-2,0,4,26,'#583c2e');rect(0,6,7,19,'#fff5d8')}ink.restore()
+ }
+ if(lv===3)tower(46,9,14,23)
+ }else{
+ house(0,8,38,'#bd4a31')
+ if(lv>=2)house(-33,14,25,'#445e88')
+ if(lv===3)house(31,17,25,'#a9432b')
+ }
+ if(id===selected)flag(53,3,30)
+ ink.restore()
+ rect(x-6*lv,y+v*.5-3,12*lv,10,'#343623')
+ for(let i=0;i<lv;i++)rect(x-6*lv+3+i*12,y+v*.5,6,4,'#ffdc82')
+ }
+ let count=population()
+ for(let i=0;i<count;i++){
+ let a=i%(n+1)-.5,b=(.5+.5*Math.sin(time*(.23+i%4*.05)+i*3.83))*n-.5
+ let [x,y]=i%2?pos(a,b):pos(b,a)
+ person(x,y,i)
+ }
+ for(let i=0;i<16;i++){let x=i*17;tree(x,466-Math.sin(i*.28)*24,29+i%3*5)}
+ for(let i=0;i<16;i++){let x=680-i*17;tree(x,466-Math.sin(i*.28)*24,29+i%3*5)}
+ if(keep>=2){tower(295,441,23,30);tower(385,441,23,30)}
+}
+function population(){return 4+s.realm.plots.reduce((n,v)=>n+(v%10===4?2*(1+Math.floor(v/10)):0),0)}
+land.onclick=e=>{
+ let b=land.getBoundingClientRect(),x=(e.clientX-b.left)*680/b.width,y=(e.clientY-b.top)*472/b.height
+ let lot=layout.find(q=>Math.abs(q.x-x)+2*Math.abs(q.y-y)<304/Math.sqrt(layout.length))
+ if(lot){selected=lot.id;kingdom()}
+}
+function townTick(ms){
+ if(!$('village').open)return
+ if(ms-townFrame>83){townFrame=ms;paintTown(ms)}
+ requestAnimationFrame(townTick)
+}
+
+function nextPrice(){return [[60,25,12],[135,80,45],[260,165,90],[500,300,170]][tier()]}
+function clock(){
+ let remain=Math.max(0,60-Math.floor((Date.now()-s.realm.last)/1000))
+ $('harvestTime').textContent='Harvest in '+remain+'s'
+}
+function message(str){$('feedback').textContent=str}
+function missing(cost){return stockText(cost.map((n,i)=>Math.max(0,n-s.realm.stock[i])))}
+$('expand').onclick=()=>{
+ let price=nextPrice()
+ if(!price||!afford(price))return
+ let r=s.realm,prior=r.plots.length
+ pay(price);r.plots.push(...Array(2*Math.sqrt(prior)+1).fill(0));selected=prior
+ let gain=reinforce(30)
+ save();kingdom();message('District opened • +30 supply • '+gain+' soldiers deployed')
 }
 function kingdom(){
  let r=s.realm,inc=rates(),sums=goods.map((v,i)=>v+' '+r.stock[i]).join('  ·  ')
- $('stock').textContent=sums;$('stores').textContent=sums
- $('income').textContent='Per harvest   +'+inc[0]+' wood · +'+inc[1]+' stone · +'+inc[2]+' food'
- if(depth)$('income').textContent+=' • Provinces +'+stockText(frontierYield())
- $('labor').textContent=inc[3]+' free workers'
- $('lots').replaceChildren()
- r.plots.forEach((slot,i)=>{
- let b=document.createElement('button'),k=slot%10-1,lv=1+Math.floor(slot/10)
- b.className='plot '+(selected===i?'active':'')
- b.innerHTML='<span>'+buildingIcon(k)+'</span>'+(slot?townNames[k]+' '+lv:'Empty plot')
- b.onclick=()=>{selected=i;kingdom()};$('lots').append(b)
- })
+ if(selected>=r.plots.length)selected=0
+ let pop=population(),bonus=frontierYield(),price=nextPrice(),total=r.plots.length
+ $('stock').textContent=sums
+ $('stage').textContent=stages[tier()]+' • '+r.plots.filter(Boolean).length+' / '+total+' plots'
+ $('ledger').innerHTML=goods.map((name,i)=>'<div>'+name+' <b>'+r.stock[i]+'</b><small>+'+(inc[i]+bonus[i])+' / harvest</small></div>').join('')
+ $('labor').textContent=pop+' villagers • '+inc[3]+' available'
+ clock()
+ $('expand').disabled=!price||!afford(price)
+ $('expand').innerHTML=price?'Expand to '+(Math.sqrt(total)+1)**2+' plots • +30 supply<small>'+stockText(price)+'</small>':'Citadel • all 49 plots unlocked'
+ if($('village').open)paintTown(performance.now())
  let v=r.plots[selected],k=v%10-1,lv=1+Math.floor(v/10)
+ $('lotname').textContent=v?townNames[k]+' • Lv '+lv:'Plot '+(selected+1)+' • Open'
+ message(!v&&!inc[3]?'Build or upgrade a cottage to house more workers.':v?'Select a building or tap + to build.':'Choose a building below.')
  $('plans').replaceChildren()
  for(let i=0;i<4;i++){
  if(v&&k!==i)continue
@@ -212,7 +363,8 @@ function kingdom(){
  let b=document.createElement('button')
  b.innerHTML=(v?lv>=3?'Fully upgraded':'Upgrade to level '+(lv+1):townNames[i])+' · '+['+18 wood','+12 stone','+8 food','+2 workers'][i]+'<small>'+(v&&lv>=3?'':stockText(price))+'</small>'
  b.disabled=(v&&lv>=3)||(!v&&i!==3&&!inc[3])||!afford(price)
- b.onclick=()=>{pay(price);r.plots[selected]=v?v+10:i+1;save();kingdom()}
+ if(b.disabled&&(!v||lv<3))b.innerHTML+='<small>'+(!v&&i!==3&&!inc[3]?'Needs worker':'Need '+missing(price))+'</small>'
+ b.onclick=()=>{if(!afford(price))return;pay(price);r.plots[selected]=v?v+10:i+1;save();kingdom();message(townNames[i]+' '+(v?'upgraded':'built')+' • '+['+18 wood','+12 stone','+8 food','+2 villagers'][i])}
  $('plans').append(b)
  }
  if(v){
@@ -220,15 +372,17 @@ function kingdom(){
  b.disabled=(k===3&&inc[3]<lv*2)||(k<3&&inc[k]===lv*[18,12,8][k])
  b.onclick=()=>{if(confirm('Remove this building?')){r.plots[selected]=0;save();kingdom()}};$('plans').append(b)
  }
+ if(r.stock[2]<15&&r.meal){r.meal=false;save()}
  $('meal').textContent=r.meal?'Rations on • +20% HP':'Pack rations • 15 food'
  $('meal').disabled=!r.meal&&r.stock[2]<15
  $('meal').classList.toggle('active',r.meal)
  $('wallhint').textContent=build==='fort'?'Tap the gold band • 35 wood + 20 stone • fires volleys':build?build==='erase'?'Drag to dismantle for a full refund.':'Draw in the gold band • '+stockText(priceWall(build))+' per section':'Drag to deploy troops. Tap a wall type to build.'
 }
-$('town').onclick=()=>{harvest();kingdom();$('village').showModal()}
+$('town').onclick=()=>{harvest();$('village').showModal();$('village').scrollTop=0;kingdom();requestAnimationFrame(townTick)}
 $('meal').onclick=()=>{s.realm.meal=!s.realm.meal;save();kingdom()}
 $('leave').onclick=()=>$('village').close()
-setInterval(harvest,10000)
+setInterval(()=>{harvest();if($('village').open)clock()},1000)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)harvest()})
 function priceWall(type){
  if(type==='fort')return [35,20,0]
  let n=1+Math.floor(Object.keys(s.realm.walls).length/60)
@@ -457,7 +611,25 @@ function drawWalls(){
 }
 
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{$('warning').textContent='Storage unavailable. Progress lasts until you close the page.'}}
-const cap=()=>Math.min(1500,360+60*s.l[0]),cost=()=>s.p.reduce((n,a)=>n+prices[a.k],0)
+const cap=()=>Math.min(1500,360+60*s.l[0])+tier()*30,cost=()=>s.p.reduce((n,a)=>n+prices[a.k],0)
+function reinforce(limit=Infinity){
+ let budget=Math.min(cap()-cost(),limit),count=0
+ if(budget<=0)return 0
+ let center=s.p.length?s.p.reduce((sum,a)=>sum+a.y,0)/s.p.length:cy
+ let band=Math.min(depth,Math.max(0,Math.ceil(-center/3000)))
+ let existing=new Set()
+ const key=(x,y)=>Math.floor(x/38)+Math.floor(y/38)*100
+ for(let a of s.p)existing.add(key(a.x,a.y))
+ let recruits=form(budget,false)
+ for(let row=0;row<28&&recruits.length;row++)for(let j=0;j<73&&recruits.length;j++){
+ let x=1500+(j%2?1:-1)*Math.ceil(j/2)*40,y=2680-row*40-band*3000,id=cell(x,y)
+ if(blocked(id)||water(id)||s.realm.walls[id]||existing.has(key(x,y)))continue
+ if(s.p.some(a=>(x-a.x)**2+(y-a.y)**2<36**2))continue
+ let a=recruits.pop();a.x=x;a.y=y;s.p.push(a);count+=48
+ }
+ prepare();hud();draw();save();return count
+}
+$('fillSupply').onclick=()=>{let gain=reinforce();$('desc').textContent=gain?'Reinforcements deployed • +'+gain+' soldiers':'No free land here. Paint the remaining supply manually.'}
 function form(n,red,mass=false){
  let p=[],i=0,pattern=red?[0,0,0,4,0,1,0,2,0,3,0,0,1,0,5]:[2,0,0,3,4,1,0,1,5,0,6,0,3,0]
  while(n>0){
@@ -508,9 +680,13 @@ function setup(){
  $('go').textContent='Start battle';$('order').textContent=['Advance','Hold walls','Flank','Ambush'][s.o]
  $('shop').replaceChildren()
  s.l.forEach((lv,i)=>{
- let b=document.createElement('button'),price=45+lv*40,max=i===0&&cap()>=1500
+ let b=document.createElement('button'),price=45+lv*40,max=i===0&&s.l[0]>=19
  b.innerHTML=['+60 supply','+12% attack','+12% health'][i]+'<small>Level '+lv+'</small><b>'+(max?'MAX':'✦ '+price)+'</b>'
- b.disabled=max||s.m<price;b.onclick=()=>{s.m-=price;s.l[i]++;setup()};$('shop').append(b)
+ b.disabled=max||s.m<price;b.onclick=()=>{
+ if(s.m<price||max)return
+ s.m-=price;s.l[i]++;let added=i===0?reinforce(60):0;setup()
+ $('logistics').textContent=i===0?'+60 supply • '+added+' soldiers deployed • '+(cap()-cost())+' free':(i===1?'Attack':'Health')+' upgraded to level '+s.l[i]
+ };$('shop').append(b)
  });prepare();if(showRoute)paths();save();hud();draw()
 }
 $('defend').onclick=()=>{s.o=s.o===1?0:1;$('order').textContent=s.o?'Hold walls':'Advance';save();hud()}
@@ -527,7 +703,13 @@ function hud(){
  let left=Math.ceil(ready[id]-t),el=$(id);el.disabled=left>0||pause||mode!==1;el.textContent=aim===id?'Cancel':left>0?left+'s':labels[id]}
  $('wave').textContent='Wave '+s.w;$('gold').textContent='✦ '+s.m
  $('phase').textContent=mode===2?'Finished':mode?pause?'Paused':Math.floor(t)+'s':'Deploy'
- $('supply').textContent=cost()+' / '+cap()+' supply';$('tip').textContent=cost()===cap()?'Full · erase to edit':'Paint below the line'
+ if(!mode){
+ let used=cost(),free=cap()-used
+ $('supply').textContent=free+' supply free'
+ $('tip').textContent=used+' / '+cap()+' used'
+ $('fillSupply').hidden=free===0
+ $('logistics').textContent='Army supply • '+used+' / '+cap()+' used • '+free+' available'
+ }
  $('go').disabled=!s.p.length||mode===2;$('rally').disabled=rally>=0
  $('rally').textContent=rally<0?'Rally':rally>t?'⚡ '+Math.ceil(rally-t)+'s':'Used'
 }
@@ -547,6 +729,7 @@ $('view').onclick=()=>zoomTo(1)
 $('pan').onclick=()=>{pan=!pan;camera()}
 function paint(x,y){
  if(y<north+1500)return
+ if(tool!==7&&cap()-cost()<prices[tool]){$('desc').textContent='Need '+prices[tool]+' free supply. Erase troops or upgrade in Train.';return}
  if(tool===7)s.p=s.p.filter(a=>Math.hypot(x-a.x,y-a.y)>Math.max(47,155/zoom))
  else{
  let budget=cap()-cost(),r=zoom>4?0:zoom>2?1:2
