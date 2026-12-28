@@ -37,10 +37,10 @@ button:active{transform:translateY(1px)}button.active,#types button.active,#tabs
 <section><i id=allies></i><span id=phase></span><span id=foes style="color:#ff867e"></span></section><div id=bar><div id=fill></div></div>
 <select id=arena aria-label="Battlefield"><option>Wild frontier</option><option>Thornwood</option><option>Frostwater</option><option>Ember Canyon</option><option>Golden Delta</option></select><nav id=travel><button id=north>↑ Frontier</button><button id=region>Oakhold</button><button id=home>Keep ↓</button></nav><div id=report></div><article><canvas id=map width=1000 height=1000></canvas><span id=gate></span><aside id=end hidden><h2 id=title></h2><p id=loot></p><button id=next>Continue</button></aside></article><nav id=lens><button id=minus>−</button><button id=view>1×</button><button id=plus>+</button><button id=path>Routes</button><button id=pan>Pan</button></nav></main>
 <div><nav><button id=speed>1× speed</button><button id=go>Start battle</button><button id=rally hidden>Rally</button><button id=spell hidden>Meteor</button></nav>
-<nav id=abilities hidden><button id=ice>Frost</button><button id=heal>Mend</button><button id=shield>Ward</button><button id=fix>Repair</button></nav><div id=setup><div id=realm><section><b id=stock></b><button id=town>Kingdom</button></section><nav><button id=wood>Palisade</button><button id=stone>Stone wall</button><button id=fort>Tower</button><button id=erase>Remove</button><button id=undo>Undo</button></nav><p id=wallhint></p><button id=defend style="width:100%">Order army to hold walls</button></div>
+<nav id=tactics><button id=bridge hidden>Bridge tools</button><button id=release hidden>Spring ambush</button></nav><nav id=abilities hidden><button id=ice>Frost</button><button id=heal>Mend</button><button id=shield>Ward</button><button id=fix>Repair</button></nav><div id=setup><div id=realm><section><b id=stock></b><button id=town>Kingdom</button></section><nav><button id=wood>Palisade</button><button id=stone>Stone wall</button><button id=fort>Tower</button><button id=erase>Remove</button><button id=undo>Undo</button></nav><p id=wallhint></p><button id=defend style="width:100%">Order army to hold walls</button></div>
 <dialog id=village><section><strong>OAKHOLD</strong><button id=leave>Done</button></section><b id=stores></b><p id=income></p><section><i id=labor></i><small>Choose a plot to build</small></section><div id=lots></div><div id=plans></div><button id=meal></button><p>Harvest every minute and after each battle. Up to 15 minutes accrue while away. One worker runs each production building. Cottages house two workers per level.</p><p>Rations spend 15 food per battle for +20% troop health while enabled. Wall prices increase every 60 sections. Destroyed sections are lost. Survivors recover after battle.</p></dialog><section><span id=supply></span><i id=tip></i></section>
 <button id=muster style="width:100%;margin-top:6px" hidden>Move formation to frontier ↑</button><nav id=types></nav><p id=desc></p><nav><button id=auto>Auto deploy</button><button id=mass>Militia</button><button id=clear>Clear</button><button id=order>Advance</button></nav>
-<p>Towers fire at up to four targets inside the range circle. Leave three sections between towers. Tap Routes to scout five paths. Red dots show where your walls force a breach. Wall off the rocky pass, then choose Hold walls. Three victories unlock another northern province. Losing the gate resets your kingdom, gold and land. Army and academy upgrades survive. Use Hold walls to keep defenders behind fortifications. Advance lets your troops pass through. Drag below the line to deploy. Pinch or use + to zoom. Pan to scout, tap the zoom level to reset. Each battalion represents 48 soldiers.</p><p id=terrain></p><p>Woods reduce arrow damage by 55% for both armies and slow movement by 20%. Water halves speed except on bridges. Gold ridges boost ranged damage by 25%.</p><hr><section>Army upgrades <small>Permanent on this device</small></section><nav id=shop></nav><section>War academy <small>5 ranks per skill</small></section><div id=academy></div><button id=reset>Reset campaign</button></div>
+<p><b>Scouting</b> • Riders detect hidden units at 410 range. Towers see farther and detect hidden enemies within 260. Regular troops detect them within 105. Fog hides units, not terrain. Blue rivers block movement. Use Bridge tools on Frostwater or Golden Delta to add a crossing or demolish an existing one. Light stone fords remain passable at reduced speed.</p><p><b>Ambush</b> • Cycle Advance to Ambush. Woodland troops wait for Spring ambush or close contact. Green marks mean concealed, orange means detected. Stationary troops hide after 2s in woods. Attacking reveals them for 4s. Striking from concealment adds 60% damage for 3s. Deploy riders in open terrain as scouts or in the woods as ambush cavalry. Uphill movement costs stamina and slows tired battalions. Cliffs and thick woods block sight and shots.</p><p>Towers fire at up to four targets inside the range circle. Leave three sections between towers. Tap Routes to preview five possible paths. Yellow bars mark an active ambush bonus. Red dots show where your walls force a breach. Wall off the rocky pass, then choose Hold walls. Three victories unlock another northern province. Losing the gate resets your kingdom, gold and land. Army and academy upgrades survive. Use Hold walls to keep defenders behind fortifications. Advance lets your troops pass through. Drag below the line to deploy. Pinch or use + to zoom. Pan to scout, tap the zoom level to reset. Each battalion represents 48 soldiers.</p><p id=terrain></p><p>Woods reduce arrow damage by 55% for both armies and slow movement by 20%. Gold ridges add 200 sight and increase ranged damage and range by 25%.</p><hr><section>Army upgrades <small>Permanent on this device</small></section><nav id=shop></nav><section>War academy <small>5 ranks per skill</small></section><div id=academy></div><button id=reset>Reset campaign</button></div>
 <p id=help hidden>Tap Meteor or Frost, then tap a target. Frost slows enemies for 7s. Mend heals 35% across your army. Ward halves incoming damage for 6s. Repair restores 30 gate health. Rally gives +60% attack for 5s.</p><p id=warning></p></div>
 <script>
 const $=id=>document.getElementById(id),c=$('map'),g=c.getContext('2d'),key='legionfall.mobile.1'
@@ -48,7 +48,7 @@ let s={w:1,m:0,l:[0,0,0],p:null,o:0},enemy=[],units=[],fx=[],mode=0,tool=0,drag=
 try{s=JSON.parse(localStorage.getItem(key))||s}catch{}
 const names=['Infantry','Archers','Guards','Pikes','Riders','Mages','Catapults','Erase']
 const prices=[1,2,3,2,3,4,5],colors=['#61dfec','#a3bcff','#ebf3ff','#ffd768','#ffa371','#da9eff','#e2b17c','#8d9a96']
-const info=['Foot soldiers • inexpensive front line','Longbows • fire over the front line','Heavy shields • halve incoming arrows','Long spears • triple damage to mounted foes','Cavalry • fast movement and a crushing first hit','Fire magic • burns nearby enemies','Siege engines • slow, long-range blasts','Drag over friendly squads to refund supply']
+const info=['Foot soldiers • inexpensive front line','Longbows • fire over the front line','Heavy shields • halve incoming arrows','Long spears • triple damage to mounted foes','Riders scout on open ground. Deploy in woods for a hidden charge.','Fire magic • burns nearby enemies','Siege engines • slow, long-range blasts','Drag over friendly squads to refund supply']
 const hp=[44,26,140,52,84,34,65],power=[8,8,13,10,13,12,24],reach=[17,120,18,37,19,94,165],walk=[39,26,24,33,68,26,15],delay=[.62,1,.9,.78,.76,1.35,2.2]
 let gate=100,spell=0,aim=false,tower=0,boss=false
 if(!s.version){s.version=2;s.p=null}
@@ -101,6 +101,7 @@ document.body.append(book);book.append($('arena'),manual,$('reset'))
 $('closeBook').onclick=()=>book.close()
 let tabs=document.createElement('nav');tabs.id='tabs';dock.prepend(tabs);tabs.append($('town'))
 function pane(id){
+ if(aim==='bridge'){aim=false;$('bridge').classList.remove('active');$('bridge').textContent='Bridge tools'}
  for(let name of ['armyPanel','realm','upgrades']){
  $(name).hidden=name!==id
  $('tab'+name).classList.toggle('active',name===id)
@@ -121,7 +122,7 @@ $('path').onclick=()=>{showRoute=!showRoute;$('path').classList.toggle('active',
 function trace(){
  routeDots=[]
  for(let x of [450,980,1500,2050,2570]){
- let j=cell(x,north+1080)+offset,line=[]
+ let j=cell(x,north+(riverFront()?390:1080))+offset,line=[]
  while(j>=0&&j<route.length&&line.length<route.length){
  let id=j-offset
  line.push([(j%60)*50+25,Math.floor(id/60)*50+25,!!s.realm.walls[id]])
@@ -234,6 +235,7 @@ function priceWall(type){
  return type==='wood'?[n,0,0]:[0,2*n,0]
 }
 function chooseWall(v){
+ if(aim==='bridge'){aim=false;$('bridge').classList.remove('active');$('bridge').textContent='Bridge tools'}
  build=v;pan=false;camera()
  for(let id of ['wood','stone','fort','erase'])$(id).classList.toggle('active',build===id)
  kingdom();draw()
@@ -247,7 +249,7 @@ function wallDrag(p){
  for(let j=0;j<=n;j++){
  let X=x+dx*j/n,Y=y+dy*j/n
  if(X<0||X>=3000||Y<north+1200||Y>=1750)continue
- let id=cell(X,Y),prev=r.walls[id];if(cliff(id))continue
+ let id=cell(X,Y),prev=r.walls[id];if(cliff(id)||water(id))continue
  if(build==='erase'){
  if(!prev)continue
  pay(prev.cost,-1);delete r.walls[id]
@@ -266,33 +268,172 @@ function endStroke(){
  if(stroke?.changed){
  let [walls,stock]=JSON.parse(stroke.old)
  undo.push([walls,stock.map((v,i)=>v-s.realm.stock[i])]);if(undo.length>15)undo.shift()
- save();kingdom();if(showRoute){paths();draw()}
+ save();kingdom();prepare();if(showRoute)paths();draw()
  }
  stroke=null
 }
 $('undo').onclick=()=>{
  let last=undo.at(-1)
  if(!last||!afford(last[1].map(v=>-v))){$('wallhint').textContent='No affordable wall edit to undo.';return}
- undo.pop();s.realm.walls=last[0];pay(last[1],-1);save();kingdom();if(showRoute)paths();draw()
+ undo.pop();s.realm.walls=last[0];pay(last[1],-1);save();kingdom();prepare();if(showRoute)paths();draw()
 }
-function paths(){
- let dist=new Int32Array(3300+offset).fill(1e8),q=[],walls=s.realm.walls;route=new Int32Array(dist.length)
- route.fill(-1)
- for(let i=3240+offset;i<3300+offset;i++){dist[i]=0;q.push(i)}
- for(let h=0;h<q.length;h++){
- let i=q[h],d=dist[i]+1+(walls[i-offset]?walls[i-offset].type==='wood'?500:1200:0)
- for(let j of [i-60,i+60,i-1,i+1]){
- if(j<0||j>=dist.length||cliff(j-offset)||Math.abs(i%60-j%60)>1||d>=dist[j])continue
- dist[j]=d;route[j]=i;q.push(j)
+function riverFront(){return [1,3].includes(regionKind(depth))}
+let rivers=[],wet=new Map(),reversePath,seen=[],visionTime=0,ambushReleased=false
+const atX=id=>((id%60+60)%60)*50+25,atY=id=>Math.floor(id/60)*50+25
+function waterMap(){
+ rivers=[];wet.clear();s.crossings??={}
+ for(let i=0;i<=depth;i++){
+ let k=regionKind(i)
+ if(k!==1&&k!==3)continue
+ for(let arm=0;arm<=(k===3?1:0);arm++){
+ let key=[s.seed,k,i,arm].join('/'),links=s.crossings[key]??=[10,29,30,49],ford=arm?19:40
+ let line=[],stream={key,links,ford,line,i}
+ for(let x=0;x<60;x++){
+ let row=(arm?44:14)-60*i+Math.round(2*Math.sin(x*.17+i+arm+s.seed%10))
+ line.push(row)
+ for(let y=row-2;y<=row+2;y++)wet.set(y*60+x,{stream,x})
+ }
+ rivers.push(stream)
  }}
- reroute=false;trace()
 }
-function guide(a){
- let i=cell(a.x,a.y)+offset,j=route[i]
+function water(id){
+ let w=wet.get(id)
+ return !w?0:w.x===w.stream.ford?2:w.stream.links.includes(w.x)?1:3
+}
+function blocked(id){return cliff(id)||water(id)===3}
+function relocate(a){
+ let id=cell(a.x,a.y)
+ if(!blocked(id))return
+ for(let r=1;r<15;r++)for(let j of [id-60*r,id+60*r]){
+ if(j>=-offset&&j<3300&&!blocked(j)&&!s.realm.walls[j]){a.y=atY(j);return}
+ }
+}
+function engineering(x,y){
+ let id=cell(x,y),w=wet.get(id)
+ let note=msg=>$('report').textContent=msg
+ if(!w)return note('Tap a blue river or a brown bridge.')
+ let {stream,x:col}=w,links=stream.links
+ if(col===stream.ford)return note('A shallow ford cannot be demolished.')
+ if(links.includes(col)){
+ let left=col,right=col
+ while(links.includes(left-1))left--
+ while(links.includes(right+1))right++
+ if(!confirm('Demolish this bridge? Both armies will reroute. Units on it retreat to a bank.'))return
+ for(let j=right;j>=left;j--)links.splice(links.indexOf(j),1)
+ note('Bridge down • routes changed')
+ }else{
+ if(!afford([24,8,0]))return note('Bridge needs 24 wood and 8 stone.')
+ pay([24,8,0]);links.push(col);note('Bridge built • both armies can cross')
+ }
+ for(let a of [...units,...enemy,...s.p])relocate(a)
+ paths();kingdom();if(!mode)prepare();else vision();save();hud();draw()
+}
+function riverArt(Y,size){
+ for(let river of rivers){
+ for(let x=0;x<60;x++){
+ let y=river.line[x]*50-100
+ if(y>Y+size||y+250<Y)continue
+ let kind=water(river.line[x]*60+x),X=x*50
+ g.fillStyle=kind===2?'#70b6ac':'#23627a';g.fillRect(X,y,51,250)
+ g.fillStyle='#74c6c585';g.fillRect(X,y,51,10);g.fillRect(X,y+240,51,10)
+ for(let j=0;j<7;j++){
+ g.fillStyle=kind===2?'#e3d5a4':'#a8e1ee70';g.fillRect(X+5+(x*31+j*19)%19,y+18+j*34,18,kind===2?12:4)}
+ if(kind===1){
+ g.fillStyle='#371f13';g.fillRect(X,y-8,50,266)
+ for(let j=0;j<15;j++){g.fillStyle=j%2?'#e3ae68':'#c18a50';g.fillRect(X+3,y-5+j*17,44,15)}
+ for(let j of [0,45]){g.fillStyle='#57351e';g.fillRect(X+j,y-6,5,262)}
+ }
+ }
+ }
+}
+function heightAt(a){return cover(a)===3?1:0}
+function sight(a){return (a.tower?880:a.scout?820:a.k===6?590:460)+heightAt(a)*200}
+function ray(a,b,shot=false){
+ let dx=b.x-a.x,dy=b.y-a.y,n=Math.ceil(Math.hypot(dx,dy)/24),wood=0,prev=null
+ for(let i=1;i<n;i++){
+ let x=a.x+dx*i/n,y=a.y+dy*i/n,id=cell(x,y)
+ if(id===prev)continue
+ prev=id
+ if(cliff(id))return false
+ if(i>1&&i<n-1&&cover({x,y})===1){
+ wood++
+ if(wood>=(shot?2:a.scout||a.tower?5:3))return false
+ }
+ }
+ return true
+}
+function vision(){
+ seen=[new Uint8Array(3300+offset),new Uint8Array(3300+offset)]
+ let sources=[new Map(),new Map()]
+ function add(a){
+ let red=+!!a.red,key=cell(a.x,a.y),q=sources[red],r=sight(a)
+ if(!q.has(key)||q.get(key).r<r)q.set(key,{x:a.x,y:a.y,scout:a.scout,tower:a.tower,r})
+ }
+ for(let a of mode?units:[...s.p,...enemy])if(!mode||a.h>0)add(a)
+ for(let x of [240,740,1250,1750,2260,2760])add({x,y:2740,tower:true})
+ for(let id in s.realm.walls)if(s.realm.walls[id].type==='fort')add({x:atX(+id),y:atY(+id),tower:true})
+ for(let side of [0,1]){
+ let mask=seen[side]
+ for(let a of sources[side].values()){
+ let R=a.r,detect=a.scout?410:a.tower?260:105
+ for(let y=Math.max(north/50,Math.floor((a.y-R)/50));y<=Math.min(54,Math.floor((a.y+R)/50));y++){
+ for(let x=Math.max(0,Math.floor((a.x-R)/50));x<=Math.min(59,Math.floor((a.x+R)/50));x++){
+ let j=y*60+x+offset,X=x*50+25,Y=y*50+25,d=(X-a.x)**2+(Y-a.y)**2,v=d<detect*detect?2:1
+ if(mask[j]>=v||d>R*R)continue
+ if(ray(a,{x:X,y:Y}))mask[j]=v
+ }}
+ }
+ }
+}
+function visible(a){
+ if(mode===2)return true
+ let v=seen[a.red?0:1]?.[cell(a.x,a.y)+offset]||0
+ return v===2||v===1&&!a.hidden
+}
+function fog(X,Y,size){
+ if(mode===2)return
+ g.fillStyle='#0b1428a8'
+ for(let y=Math.max(north/50,Math.floor(Y/50));y<=Math.min(54,Math.floor((Y+size)/50));y++){
+ let start=-1
+ for(let x=0;x<=60;x++){
+ if(x<60&&!seen[0][y*60+x+offset]){if(start<0)start=x}
+ else if(start>=0){g.fillRect(start*50,y*50,(x-start)*50,50.5);start=-1}
+ }}
+}
+function prepare(){
+ for(let a of [...enemy,...s.p]){relocate(a);a.scout=!a.red&&a.k===4&&cover(a)!==1;a.hidden=cover(a)===1&&!a.scout}
+ vision()
+}
+function flow(up){
+ let dist=new Int32Array(3300+offset).fill(1e8),q=[],walls=s.realm.walls,out=new Int32Array(dist.length).fill(-1)
+ let start=up?0:3240+offset
+ for(let i=start;i<start+60;i++){dist[i]=0;q.push(i)}
+ for(let h=0;h<q.length;h++){
+ let i=q[h],id=i-offset,d=dist[i]+(water(id)===2?6:1)+(!up&&walls[id]?walls[id].type==='wood'?500:1200:0)
+ for(let j of [i-60,i+60,i-1,i+1]){
+ if(j<0||j>=dist.length||blocked(j-offset)||Math.abs(i%60-j%60)>1||d>=dist[j])continue
+ dist[j]=d;out[j]=i;q.push(j)
+ }}
+ return out
+}
+function paths(){route=flow(false);reversePath=flow(true);reroute=false;trace()}
+function guide(a,up=false){
+ let i=cell(a.x,a.y)+offset,j=(up?reversePath:route)[i]
  if(j<0)return null
- let x=(j%60)*50+25,y=Math.floor(j/60)*50+25+north
- return {x,y,part:s.realm.walls[j-offset],id:j-offset}
+ let id=j-offset
+ return {x:atX(id),y:atY(id),part:a.red?s.realm.walls[id]:null,id}
 }
+function mobilePath(a,b){
+ let d=Math.hypot(a.x-b.x,a.y-b.y),steps=Math.ceil(d/22)
+ for(let i=1;i<=steps;i++)if(blocked(cell(a.x+(b.x-a.x)*i/steps,a.y+(b.y-a.y)*i/steps)))return false
+ return true
+}
+$('bridge').onclick=()=>{
+ aim=aim==='bridge'?false:'bridge'
+ $('bridge').classList.toggle('active',!!aim);hud()
+ $('report').textContent=aim?'Tap water to build (24 wood, 8 stone) or a bridge to demolish.':'Stone fords slow both armies.'
+}
+$('release').onclick=()=>{ambushReleased=true;$('release').hidden=true;$('report').textContent='Ambush sprung • battalions advancing'}
 function drawWalls(){
  if(build&&!mode){
  g.fillStyle='#ffd04b33';g.fillRect(0,north+1200,3000,550-north);g.fillStyle='#ffd67a'
@@ -333,17 +474,17 @@ function form(n,red,mass=false){
  if(red){
  let f=(j%cols-(width-1)/2)/cols
  a.x=1500+f*Math.min(2760,cols*51)+Math.sin(j*17)*13
- a.y=north+1030-row*gap-260*Math.abs(f)+Math.sin(j*35)*29
+ a.y=north+(riverFront()?390-row*Math.min(48,335/Math.ceil(p.length/cols))-50*Math.abs(f):1030-row*gap-260*Math.abs(f))+Math.sin(j*35)*19
  a.y=Math.max(north+28,a.y)
  }else if(cols<=47){
  let f=(j%cols-(width-1)/2)
  a.x=1500+f*52+Math.sign(f)*42
  a.y+=Math.abs(f)*6
  }})
- if(red&&boss)p.push({x:1500,y:north+1160,k:2,red:true,big:true})
+ if(red&&boss)p.push({x:1500,y:north+(riverFront()?440:1160),k:2,red:true,big:true})
  return p
 }
-function select(i){if(build)chooseWall('');pan=false;camera();tool=i;$('desc').textContent=info[i];Array.from($('types').children).forEach((b,j)=>b.classList.toggle('active',i===j))}
+function select(i){if(aim==='bridge'){aim=false;$('bridge').classList.remove('active');$('bridge').textContent='Bridge tools'}if(build)chooseWall('');pan=false;camera();tool=i;$('desc').textContent=info[i];Array.from($('types').children).forEach((b,j)=>b.classList.toggle('active',i===j))}
 Array.from($('types').children).forEach((b,i)=>b.onclick=()=>select(i))
 function setup(){
  let previousDepth=depth;seedWorld()
@@ -357,29 +498,31 @@ function setup(){
  enemy=form(Math.min(1500,210+32*(s.w-1)),true)
  biome=regionKind(0);landscape();$('arena').hidden=s.w-1>s.origin;$('arena').selectedIndex=s.map;$('abilities').hidden=true;academy();camera()
  $('report').textContent=(boss?'War chief • ':'')+maps[regionKind(depth)][0]+' • '+(3-(s.w-1-s.origin)%3)+' wins to expand • Best '+s.best
+ waterMap();$('bridge').hidden=!rivers.length;$('release').hidden=true;$('bridge').classList.remove('active')
  if(!s.p)s.p=form(cap(),false)
  if($('tabrealm').classList.contains('active'))pane('armyPanel')
  for(let a of s.p)if(cliff(cell(a.x,a.y)))a.y+=350
- for(let id of Object.keys(s.realm.walls))if(cliff(+id)){pay(s.realm.walls[id].cost,-1);delete s.realm.walls[id]}
+ for(let id of Object.keys(s.realm.walls))if(cliff(+id)||water(+id)){pay(s.realm.walls[id].cost,-1);delete s.realm.walls[id]}
  kingdom()
  $('setup').hidden=$('end').hidden=false;$('end').hidden=true;$('help').hidden=$('rally').hidden=true
- $('go').textContent='Start battle';$('order').textContent=['Advance','Hold walls','Flank'][s.o]
+ $('go').textContent='Start battle';$('order').textContent=['Advance','Hold walls','Flank','Ambush'][s.o]
  $('shop').replaceChildren()
  s.l.forEach((lv,i)=>{
  let b=document.createElement('button'),price=45+lv*40,max=i===0&&cap()>=1500
  b.innerHTML=['+60 supply','+12% attack','+12% health'][i]+'<small>Level '+lv+'</small><b>'+(max?'MAX':'✦ '+price)+'</b>'
  b.disabled=max||s.m<price;b.onclick=()=>{s.m-=price;s.l[i]++;setup()};$('shop').append(b)
- });if(showRoute)paths();save();hud();draw()
+ });prepare();if(showRoute)paths();save();hud();draw()
 }
 $('defend').onclick=()=>{s.o=s.o===1?0:1;$('order').textContent=s.o?'Hold walls':'Advance';save();hud()}
 function hud(){
+ $('bridge').textContent=aim==='bridge'?'Cancel bridge tools':'Bridge tools'
  $('defend').textContent=s.o===1?'Holding walls · tap to advance':'Order army to hold walls'
  $('defend').classList.toggle('active',s.o===1)
  let a=0,e=0
- if(mode){for(let u of units){let n=Math.ceil(48*u.h/u.max);if(u.red)e+=n;else a+=n}}else{a=s.p.length*48;e=enemy.length*48}
- $('allies').textContent=a.toLocaleString()+' troops';$('foes').textContent=e.toLocaleString()+' orcs';$('fill').style.width=100*a/(a+e||1)+'%'
+ if(mode){for(let u of units){let n=Math.ceil(48*u.h/u.max);if(u.red){if(visible(u))e+=n;}else a+=n}}else{a=s.p.length*48;e=enemy.filter(visible).length*48}
+ $('allies').textContent=a.toLocaleString()+' troops';$('foes').textContent=e.toLocaleString()+' spotted';$('fill').style.width=100*a/(a+e||1)+'%'
  $('gate').textContent='GATE   '+Math.max(0,Math.ceil(gate))+'%'
- $('spell').disabled=(!aim&&t<spell)||pause||mode!==1;$('spell').textContent=aim==='spell'?'Cancel':t<spell?Math.ceil(spell-t)+'s':'Meteor'
+ $('spell').disabled=(aim!=='spell'&&t<spell)||pause||mode!==1;$('spell').textContent=aim==='spell'?'Cancel':t<spell?Math.ceil(spell-t)+'s':'Meteor'
  for(let id of ['ice','heal','shield','fix']){
  let left=Math.ceil(ready[id]-t),el=$(id);el.disabled=left>0||pause||mode!==1;el.textContent=aim===id?'Cancel':left>0?left+'s':labels[id]}
  $('wave').textContent='Wave '+s.w;$('gold').textContent='✦ '+s.m
@@ -409,13 +552,14 @@ function paint(x,y){
  let budget=cap()-cost(),r=zoom>4?0:zoom>2?1:2
  for(let i=-r;i<=r;i++)for(let j=-r;j<=r;j++){
  let X=x+i*40,Y=y+j*40
- if(X<20||X>2980||Y<north+1520||Y>2710||cliff(cell(X,Y))||prices[tool]>budget||s.p.some(a=>(X-a.x)**2+(Y-a.y)**2<1390))continue
+ if(X<20||X>2980||Y<north+1520||Y>2710||blocked(cell(X,Y))||prices[tool]>budget||s.p.some(a=>(X-a.x)**2+(Y-a.y)**2<1390))continue
  s.p.push({x:X,y:Y,k:tool,red:false});budget-=prices[tool]
  }}
- hud();draw()
+ prepare();hud();draw()
 }
 for(let id of ['spell','ice','heal','shield','fix'])$(id).onclick=()=>{
  if(mode!==1||pause)return
+ $('bridge').classList.remove('active')
  if(id==='spell'||id==='ice'){aim=aim===id?false:id;$('report').textContent=aim?'Tap the field to cast '+(labels[id]||'Meteor'):'Hold the line!'}
  else{
  if(id==='heal'){for(let a of units)if(!a.red)a.h=Math.min(a.max,a.h+a.max*.35)}
@@ -427,6 +571,7 @@ for(let id of ['spell','ice','heal','shield','fix'])$(id).onclick=()=>{
  hud();draw()
 }
 function cast(x,y){
+ if(!seen[0][cell(x,y)+offset]){$('report').textContent='Target outside vision • scout first';return}
  let ice=aim==='ice',r=ice?375:225
  for(let a of units)if(a.red&&Math.hypot(a.x-x,a.y-y)<r){
  if(ice)a.chill=t+7+s.skills[8];else hurt(a,85*(1+s.skills[7]*.25))
@@ -450,14 +595,15 @@ c.onpointermove=e=>{
  let dist=a=>Math.max(.01,Math.hypot(q[0]-a[0],q[1]-a[1]))
  zoomTo(zoom*dist(p)/dist(prev),(p[0]+q[0])/2,(p[1]+q[1])/2)
  }else if(pan||mode){cx-=dx*3000/zoom;cy-=dy*3000/zoom;camera();draw()}
- else if(build==='fort'){cx-=dx*3000/zoom;cy-=dy*3000/zoom;camera();draw()}else if(build){if(!stroke)wallDrag(world(prev));wallDrag(world(p))}else paint(...world(p))
+ else if(build==='fort'||aim==='bridge'){cx-=dx*3000/zoom;cy-=dy*3000/zoom;camera();draw()}else if(build){if(!stroke)wallDrag(world(prev));wallDrag(world(p))}else paint(...world(p))
 }
 c.onpointerup=e=>{
  if(!fingers.has(e.pointerId))return
  let p=world(point(e))
- if(stroke&&build&&!mode&&fingers.size===1)wallDrag(p);if(!moved){if(!mode&&!pan){if(build)wallDrag(p);else paint(...p)}else if(aim&&!pause&&mode===1)cast(...p)}
+ if(stroke&&build&&!mode&&fingers.size===1)wallDrag(p);if(!moved){if(aim==='bridge'){engineering(...p);return finishPointer(e)}else if(!mode&&!pan){if(build)wallDrag(p);else paint(...p)}else if(aim&&!pause&&mode===1)cast(...p)}
  fingers.delete(e.pointerId);endStroke();if(!mode)save()
 }
+function finishPointer(e){fingers.delete(e.pointerId);endStroke()}
 c.onlostpointercapture=c.onpointercancel=e=>{fingers.delete(e.pointerId);endStroke()}
 $('muster').onclick=()=>{
  if(!s.p.length)s.p=form(cap(),false)
@@ -467,7 +613,7 @@ $('muster').onclick=()=>{
 }
 $('mass').onclick=()=>{s.p=form(cap(),false,true);setup();jump(1500)}
 $('auto').onclick=()=>{s.p=null;setup();jump(1500)};$('clear').onclick=()=>{s.p=[];setup()}
-$('order').onclick=()=>{s.o=(s.o+1)%3;setup()}
+$('order').onclick=()=>{s.o=(s.o+1)%4;setup()}
 $('speed').onclick=()=>{speed=speed===4?1:speed*2;$('speed').textContent=speed+'× speed'}
 $('reset').onclick=()=>{if(confirm('Erase your army and campaign?')){s={version:3,map:0,skills:Array(10).fill(0),w:1,m:0,l:[0,0,0],p:null,o:0};setup()}}
 $('next').onclick=setup
@@ -480,17 +626,20 @@ $('go').onclick=()=>{
  paths();breaches=0;save();mode=1;pause=false;t=kills=0;rally=-1;fx=[]
  $('arena').hidden=true;$('abilities').hidden=false;ready={ice:0,heal:0,shield:0,fix:0};ward=0;pan=true;camera();gate=100;spell=0;tower=0;aim=false;$('spell').hidden=false;$('report').textContent='Drag to scout • Tap a skill to command.'
  $('report').textContent=(feast?'Fed army • ':'')+'Scouts searching for a breach'
- units=[...s.p,...enemy].map(a=>{let max=hp[a.k]*(a.red?(a.big?4:0.73)*(1+.022*Math.max(0,s.w-12)):(feast?1.2:1)*(1+.12*s.l[2])*(1+(a.k===2?.22:a.k===0?.12:0)*s.skills[a.k]));return {...a,h:max,max,cd:Math.random()*.5,wing:a.x<1500?180:2820,scan:Math.random()*.3,fresh:true}})
+ units=[...s.p,...enemy].map(a=>{let max=hp[a.k]*(a.red?(a.big?4:0.73)*(1+.022*Math.max(0,s.w-12)):(feast?1.2:1)*(1+.12*s.l[2])*(1+(a.k===2?.22:a.k===0?.12:0)*s.skills[a.k]));return {...a,h:max,max,stamina:100,still:a.hidden?2:0,reveal:0,boost:0,cd:Math.random()*.5,wing:a.x<1500?180:2820,scan:Math.random()*.3,fresh:true}})
  let scouts=units.filter(a=>a.red&&a.k===4).slice(0,3)
- scouts.forEach((a,i)=>{a.scout=true;a.x=740+760*i;a.y=north+1160})
+ scouts.forEach((a,i)=>{a.scout=true;a.x=740+760*i;a.y=north+(riverFront()?440:1160)})
+ ambushReleased=false;visionTime=0;$('release').hidden=s.o!==3;$('bridge').classList.remove('active')
+ for(let a of units){a.scout=!!a.scout;if(a.scout)a.hidden=false;relocate(a)}
+ vision()
  $('setup').hidden=true;$('rally').hidden=$('help').hidden=false;$('go').textContent='Pause';hud();window.scrollTo(0,0)
 }
-function hurt(a,n){if(a.h<=0)return;a.h-=n*(!a.red&&t<ward?.5:1);a.flash=t+.09;if(a.h<=0){if(a.red)kills++;if(scars.length<500)scars.push({x:a.x,y:a.y,r:23})}}
+function hurt(a,n){if(a.h<=0)return;a.h-=n*(!a.red&&t<ward?.5:1);a.flash=t+.09;if(a.h<=0){if(a.red)kills++;if((!a.red||visible(a))&&scars.length<500)scars.push({x:a.x,y:a.y,r:23})}}
 function step(dt){
- t+=dt;if(reroute)paths()
+ t+=dt;if(reroute)paths();if(t>=visionTime){vision();visionTime=t+.25}
  let fortified=Object.keys(s.realm.walls).length>0;let teams=[[],[]],grid=new Map(),sectors=[new Map(),new Map()]
  for(let a of units){
- let key=Math.floor(a.x/150)+20*Math.floor(a.y/150),side=sectors[+a.red]
+ a.spotted=visible(a);if(!a.spotted)continue;let key=Math.floor(a.x/150)+20*Math.floor(a.y/150),side=sectors[+a.red]
  if(!side.has(key))side.set(key,[])
  side.get(key).push(a)
  }
@@ -500,13 +649,13 @@ function step(dt){
  for(let id in s.realm.walls)if(s.realm.walls[id].type==='fort'){
  let x=((+id%60+60)%60)*50+25,y=Math.floor(id/60)*50+25
  let targets=[]
- for(let o of teams[1])if(o.h>0&&(o.x-x)**2+(o.y-y)**2<250000)targets.push(o)
+ for(let o of teams[1])if(o.h>0&&(o.x-x)**2+(o.y-y)**2<250000&&visible(o)&&ray({x,y},o,true))targets.push(o)
  targets.sort((a,b)=>b.y-a.y)
  for(let b of targets.slice(0,4)){hurt(b,16*(cover(b)===1?.45:1));fx.push({x,y,X:b.x,Y:b.y,end:t+.24})}
  }
  for(let x of [240,740,1250,1750,2260,2760]){
  let b=null,d=690
- for(let o of teams[1]){let z=Math.hypot(o.x-x,o.y-2790);if(o.h>0&&z<d){d=z;b=o}}
+ for(let o of teams[1]){let z=Math.hypot(o.x-x,o.y-2790);if(o.h>0&&z<d&&visible(o)&&ray({x,y:2790},o,true)){d=z;b=o}}
  if(b){hurt(b,25*(cover(b)===1?.45:1));fx.push({x,y:2790,X:b.x,Y:b.y,end:t+.18})}
  }}
  for(let a of units){
@@ -514,51 +663,55 @@ function step(dt){
  let ox=a.x,oy=a.y
  let b,d=Infinity,k=a.k
  let lv=a.red?0:s.skills[k],range=[43,390,47,95,49,330,540][k]*(k===1?1+.08*lv:1)
+ let ranged=k===1||k>=5
+ if(ranged&&heightAt(a))range*=1.25
  a.scan-=dt;b=a.target
+ if(b&&!visible(b)){a.target=b=null;a.scan=0}
  if(a.scan<=0||(b&&b.h<=0)){
  b=null
  let side=sectors[+!a.red],ix=Math.floor(a.x/150),iy=Math.floor(a.y/150)
- for(let radius=0;radius<20;radius++){
+ for(let radius=0;side.size&&radius<=5;radius++){
  for(let row=Math.max(north/150,iy-radius);row<=Math.min(19,iy+radius);row++){
  let edge=Math.abs(row-iy)===radius
  for(let col=ix-radius;col<=ix+radius;col+=edge?1:2*radius){
  if(col<0||col>19)continue
  let batch=side.get(row*20+col)
  if(!batch)continue
- for(let o of batch){if(o.h<=0)continue;let z=(a.x-o.x)**2+(a.y-o.y)**2;if(z<d){b=o;d=z}}
+ for(let o of batch){if(o.h<=0||!o.spotted)continue;let z=(a.x-o.x)**2+(a.y-o.y)**2;if(z<d&&visible(o)&&(!ranged||z>range*range||ray(a,o,true))){b=o;d=z}}
  }}
- if(d<=(radius*150)**2||a.red&&radius>=3)break
+ if(d<=(radius*150)**2||radius>=5)break
  }
  a.target=b;a.scan=.18+Math.random()*.22
  }
  if(b&&b.h>0)d=Math.hypot(b.x-a.x,b.y-a.y);else b=null
  a.cd-=dt*(a.chill>t?.4:1)
- if(a.red&&(!b||d>Math.max(340,range)||a.y>2700&&d>80)){b={x:a.x,y:2780,wall:true};d=2780-a.y}
- if(a.red&&a.y<1750&&(d>range||a.scout||b?.wall||a.k===0||a.k===2||a.k===3||a.k===4)){
+ let lurk=!a.red&&s.o===3&&!ambushReleased&&!a.scout&&cover(a)===1&&d>110
+ let navigating=false
+ if(b&&d<=range&&(!ray(a,b,true)||(!ranged&&!mobilePath(a,b)))){b=null;d=Infinity}
+ if(a.red&&(!b||d>range)&&ray(a,{x:a.x,y:2780},true)&&a.y>=2780-range){
+ b={x:a.x,y:2780,wall:true};d=2780-a.y
+ }else if(a.red&&(!b||d>range)){
  let goal=guide(a)
- if(goal&&(d>range||b?.wall||goal.part||a.scout||s.realm.walls[cell((a.x+b.x)/2,(a.y+b.y)/2)])){
- b=goal;d=Math.hypot(b.x-a.x,b.y-a.y);range=b.part?67:0
- if(!b.part)d=Infinity
+ if(!goal){goal={x:a.x,y:2780,wall:true}}
+ b=goal;navigating=true;d=Math.hypot(a.x-b.x,a.y-b.y)
+ if(!goal.wall)range=goal.part?67:0
+ }else if(!a.red&&(!b||(d>range&&!mobilePath(a,b)))){
+ let goal=guide(a,b?b.y<a.y:true)
+ if(goal){b=goal;navigating=true;d=Infinity}
  }
- }
- if(!a.red&&!b&&a.y>north+100&&(s.o!==1||!fortified&&t>8)){b={x:a.x,y:north+50};d=Infinity}
- if(!b)continue
- if(!a.red&&d>range){
- let i=Math.ceil(-a.y/3000),y=a.y+3000*i
- let towards=b.y<a.y?-1:1
- if((towards<0&&y>=1200&&y<1750&&b.y+3000*i<1500)||(towards>0&&y>950&&y<1500&&b.y+3000*i>=1200)){
- let mid=pass(i)*50+25
- if(Math.abs(mid-a.x)>270){b={x:mid,y:a.y};d=Infinity}
- }
- }
+ if(!b||lurk){a.still+=dt;a.hidden=!a.scout&&a.still>=2&&t>=a.reveal&&cover(a)===1;continue}
+ 
  if(d<=range){
  if(a.cd<=0){
  a.cd=delay[k]/(1+(k===0?.09:k===6?.14:0)*lv);let n=power[k]*(a.red?(a.big?2:.78)*(1+.024*Math.max(0,s.w-12)):(1+s.l[1]*.12)*(rally>t?1.6:1))
+ if((a.hidden&&!visible(a))||a.pounce>t){a.boost=t+3;a.pounce=0}
+ a.hidden=false;a.still=0;a.reveal=t+4
+ if(a.boost>t)n*=1.6
  if(k===3)n*=1+.17*lv
  if(k===1||k>=5)n*=cover(a)===3?1.25:1
  if(k===1&&!b.wall&&cover(b)===1)n*=.45
  if(k===3&&b.k===4)n*=3
- if(k===4&&a.fresh)n*=2.4+lv*.65
+ if(k===4&&a.fresh&&a.stamina>25)n*=2.4+lv*.65
  a.fresh=false
  if(b.part){
  b.part.h-=n
@@ -573,8 +726,10 @@ function step(dt){
  if(k===1||k>=5)fx.push({x:a.x,y:a.y,X:b.x,Y:b.y,end:t+.16,red:a.red})
  }
  }else if(a.red||s.o!==1||d<190||(!fortified&&t>8)){
- let flank=!a.red&&a.y>north+1700&&s.o===2&&t<5&&d>170,dx=(flank?a.wing:b.x)-a.x,dy=(flank?north+1300:b.y)-a.y,v=dt*walk[k]*2.75*(a.scout?1.45:1)*(a.chill>t?.28:1)*[1,.8,.5,1][cover(a)]/(Math.hypot(dx,dy)||1)
- a.x+=dx*Math.min(1,v);a.y+=dy*Math.min(1,v)
+ let flank=!navigating&&!a.red&&a.y>north+1700&&s.o===2&&t<5&&d>170,dx=(flank?a.wing:b.x)-a.x,dy=(flank?north+1300:b.y)-a.y,v=dt*walk[k]*2.75*(a.stamina<30?.6:1)*(a.scout?1.45:1)*(a.chill>t?.28:1)*[1,.8,.5,1][cover(a)]/(Math.hypot(dx,dy)||1)
+ let next={x:a.x+dx*Math.min(1,v),y:a.y+dy*Math.min(1,v)}
+ if(heightAt(next)>heightAt(a))a.stamina=Math.max(0,a.stamina-(k===4?86:62))
+ a.x=next.x;a.y=next.y
  }
  for(let k of [-81,-80,-79,-1,0,1,79,80,81])for(let o of grid.get(a.cell+k)||[]){
  if(o===a)continue
@@ -582,7 +737,9 @@ function step(dt){
  if(z<1156){let f=(a.red&&a.y<1750?.13:.3)*(34/(Math.sqrt(z)||1)-1);a.x+=dx*f;a.y+=dy*f}
  }
  a.x=Math.max(20,Math.min(2980,a.x));a.y=Math.max(north+20,Math.min(2740,a.y))
- if(cliff(cell(a.x,a.y))){a.x=ox;a.y=oy}
+ if(blocked(cell(a.x,oy)))a.x=ox
+ if(blocked(cell(ox,a.y)))a.y=oy
+ if(blocked(cell(a.x,a.y))){a.x=ox;a.y=oy}
  if(!a.red&&s.o===1&&!s.realm.walls[cell(ox,oy)]&&s.realm.walls[cell(a.x,a.y)]){a.x=ox;a.y=oy}
  if(a.red){
  let X=cell(a.x,oy),Y=cell(ox,a.y)
@@ -590,10 +747,15 @@ function step(dt){
  if(s.realm.walls[Y]||cliff(Y))a.y=oy
  if(s.realm.walls[cell(a.x,a.y)]||cliff(cell(a.x,a.y))){a.x=ox;a.y=oy}
  }
+ let moved=Math.hypot(a.x-ox,a.y-oy)>1.5
+ if(moved&&a.hidden&&!visible(a)&&(a.target||ambushReleased))a.pounce=t+3
+ a.still=moved?0:a.still+dt
+ a.stamina=Math.min(100,a.stamina+dt*(moved?3:12))
+ a.hidden=!a.scout&&cover(a)===1&&a.still>=2&&t>=a.reveal
  }
  units=units.filter(a=>a.h>0);fx=fx.filter(f=>f.end>t)
  if(!units.some(a=>a.red)||gate<=0||t>120+depth*110){
- let win=gate>0&&t<=120+depth*110,gain=Math.floor(kills*.7)+(win?35:8);mode=2;s.m+=gain;yieldGoods(1)
+ let win=gate>0&&t<=120+depth*110,gain=Math.floor(kills*.7)+(win?35:8);mode=2;$('bridge').hidden=$('release').hidden=true;s.m+=gain;yieldGoods(1)
  $('title').textContent=win?'Gate secured':gate<=0?'Gate breached':'Overrun';$('loot').textContent=(kills*48)+' orcs defeated · +'+gain+' gold • Harvest +'+rates().slice(0,3).map((v,i)=>v+frontierYield()[i]).join(' / ')+' wood, stone, food'
  $('next').textContent=win?'Next wave':'Regroup';$('end').hidden=false
  hud()
@@ -616,6 +778,8 @@ function step(dt){
  }
 }
 function cover(a){
+ let crossing=water(cell(a.x,a.y))
+ if(crossing)return crossing===2?2:0
  let index=Math.ceil(-a.y/3000),tiles=ground.get(index)
  if(!tiles){generate(index);tiles=ground.get(index)}
  return tiles[Math.floor((a.y+index*3000)/20)*150+Math.floor(a.x/20)]||0
@@ -639,8 +803,7 @@ function generate(index){
  let trees=[]
  for(let j=0;j<150;j++)for(let i=0;i<150;i++){
  let x=i*20,y=j*20,v=0,road=Math.abs(x-1500-160*Math.sin(y*Math.PI/750))<90
- let river=biome===1&&Math.abs(y-1390-shift-190*Math.sin(x/360+phase))<135||biome===3&&Math.abs(y-1340-shift-150*Math.sin(x/470+phase))>150&&Math.abs(y-1340-shift-150*Math.sin(x/470+phase))<265
- let bridge=river&&[470,1500,2510].some(a=>Math.abs(a-x)<100)
+ let river=false,bridge=false
  let ridge=biome===2?Math.abs(Math.abs(x-1500)-560-shift-150*Math.sin(y/200))<160:Math.hypot(x-530,y-1840)<200||Math.hypot(x-2460,y-930)<205
  if(river&&!bridge)v=2
  else if(!bridge&&!road&&y<2750){
@@ -770,6 +933,7 @@ function blast(f){
 function draw(){
  let size=3000/zoom,X=cx-size/2,Y=cy-size/2,scale=1000/size
  g.setTransform(scale,0,0,scale,-X*scale,-Y*scale);for(let i=Math.max(0,Math.ceil(-(Y+size)/3000));i<=Math.min(depth,Math.ceil(-Y/3000));i++)g.drawImage(generate(i),0,-3000*i,3000,3000)
+ riverArt(Y,size);fog(X,Y,size)
  if(!mode){g.fillStyle='#12275221' ;g.fillRect(0,north+1500,3000,1240-north);g.fillStyle='#fff8c3';for(let x=0;x<3000;x+=45)g.fillRect(x,north+1498,26,4)}
  for(let f of scars){g.fillStyle='#35211560';g.beginPath();g.ellipse(f.x,f.y,f.r*.8,f.r*.68,0,0,7);g.fill()}
  drawWalls()
@@ -777,11 +941,13 @@ function draw(){
  if(zoom<2.5){
  g.fillStyle='#110e09a1';g.beginPath()
  for(let u of mode?units:[...enemy,...s.p]){
+ if(u.red&&!visible(u))continue
  if(u.x<X-65||u.x>X+size+65||u.y<Y-65||u.y>Y+size+65)continue
  g.moveTo(u.x+42,u.y);g.ellipse(u.x,u.y,42,36,0,0,7)
  }
  g.fill()}
  for(let a of mode?units:[...enemy,...s.p]){
+ if(a.red&&!visible(a))continue
  if(a.x<X-72||a.x>X+size+42||a.y<Y-42||a.y>Y+size+42)continue
  let w=a.big?145:a.red?84:69
  let n=mode?Math.max(1,Math.ceil(48*a.h/a.max)):48
@@ -789,11 +955,14 @@ function draw(){
  let y=a.y+(mode===1?Math.sin(t*12+a.x)*1.7:0)
  g.drawImage(sprite(a,n),a.x-w/2,y-w/2,w,w)
  if(a.scout||a.big||(++counter%38===0&&!mode))flags.push(a)
- if(zoom>3&&cover(a)===1){g.fillStyle='#acff83';g.fillRect(a.x-14,a.y-21,28,3)}
+ if(!a.red&&a.hidden){g.fillStyle=visible(a)?'#ff942f':'#7bff8a';g.fillRect(a.x-18,a.y-35,36,7)}
+ if(a.boost>t&&mode===1){g.fillStyle='#ffe480';g.fillRect(a.x-20,a.y-41,40,6)}
+ if(!a.red&&a.stamina<90){g.fillStyle='#efbb42';g.fillRect(a.x-20,a.y+32,.4*a.stamina,6)}
  }
  showPaths();for(let a of flags)pennant(a.x,a.y,a.red,a.big)
  g.lineWidth=3
  for(let f of fx){
+ if(!seen[0][cell(f.x,f.y)+offset])continue
  if(f.r){if(f.r>200)blast(f);g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fillStyle=f.ice?'#86dfff66':'#ff942e44';
  if(f.r>200&&!f.ice){let glow=g.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);glow.addColorStop(0,'#fff6af');glow.addColorStop(.45,'#ff942eb0');glow.addColorStop(1,'#e4411915');g.fillStyle=glow}g.fill();g.strokeStyle=f.ice?'#b4ebff':'#ffde7c';g.stroke();continue}
  let progress=Math.min(1,1-(f.end-t)/.25),u=Math.max(0,progress-.24)
@@ -806,7 +975,7 @@ function draw(){
  if(chunks.has(i))g.drawImage(chunks.get(i),840,y,143,3000*ratio)
  else{g.fillStyle=['#456746','#98afaf','#a96845','#887b39'][regionKind(i)];g.fillRect(840,y,143,3000*ratio)}
  }
- for(let a of mode?units:[...enemy,...(s.p||[])]){g.fillStyle=a.red?'#ff8655':'#45efff';g.fillRect(840+a.x*.0476,17+(a.y-north)*ratio,3,3)}
+ for(let a of mode?units:[...enemy,...(s.p||[])]){if(a.red&&!visible(a))continue;g.fillStyle=a.red?'#ff8655':'#45efff';g.fillRect(840+a.x*.0476,17+(a.y-north)*ratio,3,3)}
  g.lineWidth=3;g.strokeStyle='white';g.strokeRect(840+X*.0476,17+(Y-north)*ratio,143/zoom,size*ratio)}
 }
 let last=0,acc=0
