@@ -45,6 +45,15 @@ button:active{transform:translateY(1px)}button.active,#types button.active,#tabs
 #tip{font-size:11px}#stage{font:12px system-ui;color:#e9cb93}#lotname{color:#ffd484}#village small{line-height:1.3}
 #village details{margin:6px 0}#village summary{font-size:12px}
 #village #plans button:disabled,#expand:disabled{opacity:.73}
+#jobs{display:flex;align-items:center;gap:6px;background:#223638;padding:5px;border-radius:9px}
+#jobs>div{flex:1;text-align:center;min-width:0}#jobs button{font-size:20px;max-width:46px}#jobs b{font-size:12px}#team{font-size:11px}
+#foodLine,#news,#domestic{font-size:12px;margin:5px 0}#news{color:#a6dac4}
+#roster{font-size:12px;max-height:170px;overflow:auto;line-height:2;color:#e9d8be}
+#peoplePanel{background:#213337;border-radius:8px;padding:0 4px}
+#peoplePanel summary{padding:8px;font-size:13px}#peoplePanel button{font-size:12px}
+#village section:first-child{position:sticky;top:-12px;background:#101d21;z-index:1;padding:5px 0}
+#village #labor{font-size:11px}#harvestTime{font-size:11px}
+#village #ledger small{font-size:11px}
 </style>
 <main><header><strong><svg id=crest viewBox="0 0 30 36"><path fill="#936332" stroke="#ffda88" d="M2 4L15 1 28 4V20Q27 27 15 35 3 27 2 20Z"/><path fill="#162b38" d="M5 6L15 4 25 6V19Q24 26 15 31 6 26 5 19Z"/><path fill="#ffdf95" d="M14 7h2v9h6v3h-6v8h-2v-8H8v-3h6Z"/></svg>LEGION<i>FALL</i></strong><span id=wave></span><b id=gold></b></header>
 <section><i id=allies></i><span id=phase></span><span id=foes style="color:#ff867e"></span></section><div id=bar><div id=fill></div></div>
@@ -54,10 +63,12 @@ button:active{transform:translateY(1px)}button.active,#types button.active,#tabs
 <dialog id=village><section><div><strong>OAKHOLD</strong><div id=stage></div></div><button id=leave>Done</button></section>
 <canvas width=680 height=472 id=settlement aria-label="Oakhold. Tap a building to upgrade it or a plus to build."></canvas>
 <div id=ledger></div><section><i id=labor></i><span id=harvestTime></span></section>
+<p id=foodLine></p>
+<details id=peoplePanel><summary>Residents &amp; work assignments</summary><nav><button id=autoJobs>Balance jobs</button><button id=settlers></button></nav><div id=roster></div><p id=news></p></details>
 <section><b id=lotname></b><small>Tap a plot or +</small></section>
-<div id=plans></div><p id=feedback role=status></p>
+<div id=jobs><button id=minusJob aria-label="Release worker">−</button><div><b id=jobtext></b><small id=team></small></div><button id=plusJob aria-label="Assign worker">+</button></div><p id=domestic></p><div id=plans></div><p id=feedback role=status></p>
 <button id=expand></button><button id=meal></button>
-<details><summary>How production and expansion work</summary><p>Each working building employs one villager. Cottages house two more per level. Harvest every minute and after battles, with up to 15 minutes of catch-up. Provinces add production. Rations cost 15 food per battle for +20% troop health. Each district adds 30 army supply for this kingdom. Train upgrades survive defeat. You keep the last producer of each resource.</p></details></dialog>
+<details><summary>How production and expansion work</summary><p>The keep houses four people. Cottages add two beds per level. With a free bed and 15 food after meals, one settler joins per harvest and uses 5 food. Every two residents need 1 food, rounded up. A shortage halves wood and stone from workplaces until everyone eats again.</p><p>Tap a building and use − or + to change its crew. Each level opens one worker slot. The first worker runs the building, each extra worker adds 50% of its base output. The ledger shows the next net change after meals and arrivals. Harvest every minute and after battles, with up to 15 minutes of catch-up. Provinces add production. Rations cost 15 food per battle for +20% troop health. Each district adds 30 army supply for this kingdom. Train upgrades survive defeat. You keep the last producer of each resource.</p></details></dialog>
 <section><span id=supply></span><i id=tip></i><button id=fillSupply>Fill ranks</button></section>
 <button id=muster style="width:100%;margin-top:6px" hidden>Move formation to frontier ↑</button><nav id=types></nav><p id=desc></p><nav><button id=auto>Auto deploy</button><button id=mass>Militia</button><button id=clear>Clear</button><button id=order>Advance</button></nav>
 <p><b>Scouting</b> • Riders detect hidden units at 410 range. Towers see farther and detect hidden enemies within 260. Regular troops detect them within 105. Fog hides units, not terrain. Blue rivers block movement. Use Bridge tools on Frostwater or Golden Delta to add a crossing or demolish an existing one. Light stone fords remain passable at reduced speed.</p><p><b>Ambush</b> • Cycle Advance to Ambush. Woodland troops wait for Spring ambush or close contact. Green marks mean concealed, orange means detected. Stationary troops hide after 2s in woods. Attacking reveals them for 4s. Striking from concealment adds 60% damage for 3s. Deploy riders in open terrain as scouts or in the woods as ambush cavalry. Uphill movement costs stamina and slows tired battalions. Cliffs and thick woods block sight and shots.</p><p>Towers fire at up to four targets inside the range circle. Leave three sections between towers. Tap Routes to preview five possible paths. Yellow bars mark an active ambush bonus. Red dots show where your walls force a breach. Wall off the rocky pass, then choose Hold walls. Three victories unlock another northern province. Losing the gate resets your kingdom, gold and land. Army and academy upgrades survive. Use Hold walls to keep defenders behind fortifications. Advance lets your troops pass through. Drag below the line to deploy. Pinch or use + to zoom. Pan to scout, tap the zoom level to reset. Each battalion represents 48 soldiers.</p><p id=terrain></p><p>Woods reduce arrow damage by 55% for both armies and slow movement by 20%. Gold ridges add 200 sight and increase ranged damage and range by 25%.</p><hr><section>Army upgrades <small>Permanent on this device</small></section><div id=logistics role=status></div><nav id=shop></nav><section>War academy <small>5 ranks per skill</small></section><div id=academy></div><button id=reset>Reset campaign</button></div>
@@ -163,28 +174,70 @@ function showPaths(){
 
 function initRealm(){
  s.realm??={stock:[145,65,30],plots:[1,2,3,0,0,0,0,0,0],walls:{},last:Date.now(),meal:false}
+ let r=s.realm
+ if(!r.people){
+ if(r.last<Date.now()-60000){let cycles=Math.min(15,Math.floor((Date.now()-r.last)/60000)),bonus=[0,0,0];for(let i=1;i<=Math.floor((s.w-1-(s.origin??s.w-1))/3);i++){let k=[0,1,1,2][regionKind(i)];bonus[k]+=[6,4,3][k]}r.plots.forEach(slot=>{let k=slot%10-1;if(k>=0&&k<3)bonus[k]+=[18,12,8][k]*rank(slot)});r.stock=r.stock.map((v,i)=>v+cycles*bonus[i]);r.last=Date.now()}
+ r.people=[];r.nextId=0;r.hungry=false;r.settlers=true
+ let jobs=r.plots.map((v,i)=>v&&v%10!==4?i:-1).filter(i=>i>=0)
+ for(let home of beds())r.people.push({id:r.nextId++,home,job:jobs.shift()??-1})
+ }
 }
+function beds(){
+ let homes=[-1,-1,-1,-1]
+ s.realm.plots.forEach((v,i)=>{if(v%10===4)for(let j=0;j<rank(v)*2;j++)homes.push(i)})
+ return homes
+}
+function rank(v){return v?1+Math.floor(v/10):0}
+function vacant(){
+ let homes=beds()
+ for(let p of s.realm.people){let i=homes.indexOf(p.home);if(i>=0)homes.splice(i,1)}
+ return homes
+}
+function resident(p){
+ let names=['Alden','Bryn','Cora','Dain','Elin','Finn','Greta','Hale','Iris','Jory','Keir','Lina','Mara','Nils','Orin','Pia','Quin','Runa','Soren','Tess','Ulric','Vera','Wren','Yara','Zev']
+ return names[p.id%names.length]+' '+['Ash','Vale','Reed','Brook','Pike','Birch','Glen','Hill','Frost','Dale','West','Moss'][Math.floor(p.id/names.length)%12]
+}
+function staff(i){return s.realm.people.filter(p=>p.job===i)}
+function output(i,workers=staff(i).length,v=s.realm.plots[i]){
+ let r=s.realm,k=v%10-1
+ if(!v||k===3||!workers)return 0
+ return Math.floor([18,12,8][k]*rank(v)*(1+.5*(workers-1))*(r.hungry&&k!==2?.5:1))
+}
+function upkeep(){return Math.ceil(population()/2)}
 initRealm()
 function rates(){
- let out=[0,0,0],workers=4
- for(let slot of s.realm.plots)if(slot){let kind=slot%10-1,rank=1+Math.floor(slot/10)
- if(kind===3)workers+=rank*2
- else{out[kind]+=[18,12,8][kind]*rank;workers--}}
- return [...out,workers]
+ let out=[0,0,0,staff(-1).length]
+ s.realm.plots.forEach((v,i)=>{if(v&&v%10!==4)out[v%10-1]+=output(i)})
+ return out
 }
 function frontierYield(){
  let extra=[0,0,0]
  for(let j=1;j<=depth;j++){let i=[0,1,1,2][regionKind(j)];extra[i]+=[6,4,3][i]}
  return extra
 }
+function signed(x){return x>0?'+'+x:String(x)}
+function forecast(){
+ let r=s.realm,q=rates(),extra=frontierYield(),delta=extra.map((v,i)=>v+q[i])
+ let food=r.stock[2]+delta[2],need=upkeep(),fed=food>=need
+ let arrive=r.settlers&&fed&&vacant().length>0&&food-need>=15
+ delta[2]-=Math.min(food,need)+(arrive?5:0)
+ return {delta,arrive,fed,need}
+}
 function yieldGoods(n){
- let r=rates(),bonus=frontierYield()
- s.realm.stock=s.realm.stock.map((v,i)=>v+n*(r[i]+bonus[i]))
+ let r=s.realm,old=r.stock.slice(),before=population()
+ for(let i=0;i<n;i++){
+ let {delta,arrive,fed}=forecast()
+ r.stock=r.stock.map((v,j)=>v+delta[j]);r.hungry=!fed
+ if(arrive)r.people.push({id:r.nextId++,home:vacant()[0],job:-1})
+ }
+ let arrivals=population()-before
+ r.news=r.stock.map((v,i)=>signed(v-old[i])+' '+goods[i].toLowerCase()).join(' · ')+(arrivals?' · '+arrivals+' arrived':'')
+ return r.news
 }
 function harvest(){
  if(resetPending)return
  let r=s.realm,n=Math.floor((Date.now()-r.last)/60000)
- if(n>0){yieldGoods(Math.min(n,15));r.last+=n*60000;save();kingdom();message('Harvest collected • '+stockText(rates().slice(0,3).map((q,i)=>(q+frontierYield()[i])*Math.min(n,15))))}
+ if(n>0){yieldGoods(Math.min(n,15));r.last+=n*60000;save();kingdom()}
 }
 function pay(cost,sign=1){s.realm.stock.forEach((v,i)=>s.realm.stock[i]-=sign*cost[i])}
 function afford(cost){return cost.every((x,i)=>s.realm.stock[i]>=x)}
@@ -290,7 +343,7 @@ function paintTown(ms){
  rect(i*14-4,j*7-3,10,6,'#dca131');rect(i*14-4,j*7-4,10,3,'#ffe871')}
  house(19,2,25,'#c45932')
  if(lv>=2){
- rect(-33,-34,18,45,'#ffe8ae');ink.save();ink.translate(-24,-32);ink.rotate(time*.9)
+ rect(-33,-34,18,45,'#ffe8ae');ink.save();ink.translate(-24,-32);ink.rotate(staff(id).length?time*.9:0)
  for(let i=0;i<4;i++){ink.rotate(Math.PI/2);rect(-2,0,4,26,'#583c2e');rect(0,6,7,19,'#fff5d8')}ink.restore()
  }
  if(lv===3)tower(46,9,14,23)
@@ -299,22 +352,30 @@ function paintTown(ms){
  if(lv>=2)house(-33,14,25,'#445e88')
  if(lv===3)house(31,17,25,'#a9432b')
  }
+ if(kind!==3&&!staff(id).length){oval(0,-32,13,13,'#893522');rect(-2,-41,4,11,'#ffe0ab');rect(-2,-27,4,4,'#ffe0ab')}
  if(id===selected)flag(53,3,30)
  ink.restore()
  rect(x-6*lv,y+v*.5-3,12*lv,10,'#343623')
  for(let i=0;i<lv;i++)rect(x-6*lv+3+i*12,y+v*.5,6,4,'#ffdc82')
  }
- let count=population()
- for(let i=0;i<count;i++){
- let a=i%(n+1)-.5,b=(.5+.5*Math.sin(time*(.23+i%4*.05)+i*3.83))*n-.5
- let [x,y]=i%2?pos(a,b):pos(b,a)
+ for(let p of r.people){
+ let i=p.id,home=p.home<0?[0,0]:plotCoords(p.home),job=p.job<0?[i%(n+1),(i*3+1)%(n+1)]:plotCoords(p.job)
+ let [a,b]=home,[h,j]=job;if(p.job>=0){h++;j++}
+ if(p.home>=0){a++;b++}
+ if(a===h&&b===j)j=j===n?j-1:j+1
+ let length=Math.abs(a-h)+Math.abs(b-j),progress=(time*.16+i*.371)%2
+ let distance=Math.min(length,(1-Math.abs(progress-1))*1.35*length)
+ let left=Math.min(distance,Math.abs(a-h)),right=distance-left
+ let [x,y]=pos(a+Math.sign(h-a)*left-.5,b+Math.sign(j-b)*right-.5)
+ x+=(i%5-2)*3;y+=Math.sin(i*4)*3
  person(x,y,i)
+ if(p.job>=0&&progress>1)rect(x+3,y-12,6,6,['#d48853','#bfccd6','#ffdc5b'][r.plots[p.job]%10-1])
  }
  for(let i=0;i<16;i++){let x=i*17;tree(x,466-Math.sin(i*.28)*24,29+i%3*5)}
  for(let i=0;i<16;i++){let x=680-i*17;tree(x,466-Math.sin(i*.28)*24,29+i%3*5)}
  if(keep>=2){tower(295,441,23,30);tower(385,441,23,30)}
 }
-function population(){return 4+s.realm.plots.reduce((n,v)=>n+(v%10===4?2*(1+Math.floor(v/10)):0),0)}
+function population(){return s.realm.people.length}
 land.onclick=e=>{
  let b=land.getBoundingClientRect(),x=(e.clientX-b.left)*680/b.width,y=(e.clientY-b.top)*472/b.height
  let lot=layout.find(q=>Math.abs(q.x-x)+2*Math.abs(q.y-y)<304/Math.sqrt(layout.length))
@@ -341,36 +402,90 @@ $('expand').onclick=()=>{
  let gain=reinforce(30)
  save();kingdom();message('District opened • +30 supply • '+gain+' soldiers deployed')
 }
+function staffPanel(){
+ let r=s.realm,v=r.plots[selected],k=v%10-1,work=staff(selected),idle=staff(-1)
+ $('jobs').hidden=!v||k===3
+ $('domestic').hidden=!v||k!==3
+ $('settlers').textContent=r.settlers?'Welcome settlers ✓':'Settlement paused'
+ $('settlers').classList.toggle('active',r.settlers)
+ if(k===3){
+ let family=r.people.filter(p=>p.home===selected)
+ $('domestic').textContent=family.length+' / '+rank(v)*2+' beds • '+(family.map(resident).join(', ')||'Awaiting settlers')
+ }
+ if(v&&k<3){
+ $('jobtext').textContent=work.length+' / '+rank(v)+' working • '+output(selected)+' '+goods[k].toLowerCase()
+ $('minusJob').disabled=!work.length
+ $('plusJob').disabled=!idle.length||work.length>=rank(v)
+ $('team').textContent=work.length?work.map(resident).join(', '):'Idle • assign a villager to start production'
+ }
+ let f=forecast(),space=vacant().length
+ $('foodLine').textContent='Food use '+f.need+' per harvest • '+(r.hungry?'Shortage: wood and stone at half output':!space?'Housing full':!r.settlers?'Arrivals paused':f.arrive?'New settler next harvest (5 food)':'Need 15 food after meals for a settler')
+ $('foodLine').style.color=r.hungry?'#ffac79':'#bfd6c5'
+ $('news').textContent=r.news?'Last harvest • '+r.news:''
+ $('roster').replaceChildren()
+ for(let p of r.people){
+ let line=document.createElement('div')
+ let home=p.home===-1?'Keep':'House '+(p.home+1)
+ let role=p.job===-1?'Available':townNames[r.plots[p.job]%10-1]+' '+(p.job+1)
+ line.textContent=resident(p)+' · '+home+' · '+role
+ $('roster').append(line)
+ }
+}
+function jobChange(add){
+ let r=s.realm,v=r.plots[selected],team=staff(selected)
+ if(!v||v%10===4)return
+ let p=add?staff(-1)[0]:team.at(-1)
+ if(!p||add&&team.length>=rank(v))return
+ p.job=add?selected:-1;save();kingdom();message(resident(p)+(add?' joined the crew.':' is available for reassignment.'))
+}
+$('plusJob').onclick=()=>jobChange(true)
+$('minusJob').onclick=()=>jobChange(false)
+$('settlers').onclick=()=>{s.realm.settlers=!s.realm.settlers;save();kingdom()}
+$('autoJobs').onclick=()=>{
+ let r=s.realm
+ let sites=r.plots.map((v,i)=>i).filter(i=>r.plots[i]&&r.plots[i]%10!==4).sort((a,b)=>+(r.plots[b]%10===3)-+(r.plots[a]%10===3))
+ let jobs=[]
+ for(let level=1;level<=3;level++)for(let i of sites)if(rank(r.plots[i])>=level)jobs.push(i)
+ for(let p of r.people)p.job=jobs.shift()??-1
+ save();kingdom();message('Jobs balanced • farms first, then other workplaces, then extra shifts.')
+}
+
 function kingdom(){
  let r=s.realm,inc=rates(),sums=goods.map((v,i)=>v+' '+r.stock[i]).join('  ·  ')
  if(selected>=r.plots.length)selected=0
- let pop=population(),bonus=frontierYield(),price=nextPrice(),total=r.plots.length
+ let pop=population(),net=forecast().delta,price=nextPrice(),total=r.plots.length
  $('stock').textContent=sums
  $('stage').textContent=stages[tier()]+' • '+r.plots.filter(Boolean).length+' / '+total+' plots'
- $('ledger').innerHTML=goods.map((name,i)=>'<div>'+name+' <b>'+r.stock[i]+'</b><small>+'+(inc[i]+bonus[i])+' / harvest</small></div>').join('')
- $('labor').textContent=pop+' villagers • '+inc[3]+' available'
+ $('ledger').innerHTML=goods.map((name,i)=>'<div>'+name+' <b>'+r.stock[i]+'</b><small>'+signed(net[i])+' net / harvest</small></div>').join('')
+ $('labor').textContent=pop+' / '+beds().length+' housed • '+inc[3]+' available'
  clock()
  $('expand').disabled=!price||!afford(price)
  $('expand').innerHTML=price?'Expand to '+(Math.sqrt(total)+1)**2+' plots • +30 supply<small>'+stockText(price)+'</small>':'Citadel • all 49 plots unlocked'
  if($('village').open)paintTown(performance.now())
  let v=r.plots[selected],k=v%10-1,lv=1+Math.floor(v/10)
+ staffPanel()
  $('lotname').textContent=v?townNames[k]+' • Lv '+lv:'Plot '+(selected+1)+' • Open'
- message(!v&&!inc[3]?'Build or upgrade a cottage to house more workers.':v?'Select a building or tap + to build.':'Choose a building below.')
+ message(!v&&!inc[3]?'New workplaces will be idle until staffed.':!v?'Choose a building below.':k===3?'New arrivals fill empty beds after meals.':!inc[3]&&staff(selected).length<lv?'Release a worker elsewhere or welcome a settler.':'Use − and + to move workers.')
  $('plans').replaceChildren()
  for(let i=0;i<4;i++){
  if(v&&k!==i)continue
  let price=base[i].map(q=>q*(v?lv+1:1))
  let b=document.createElement('button')
- b.innerHTML=(v?lv>=3?'Fully upgraded':'Upgrade to level '+(lv+1):townNames[i])+' · '+['+18 wood','+12 stone','+8 food','+2 workers'][i]+'<small>'+(v&&lv>=3?'':stockText(price))+'</small>'
- b.disabled=(v&&lv>=3)||(!v&&i!==3&&!inc[3])||!afford(price)
- if(b.disabled&&(!v||lv<3))b.innerHTML+='<small>'+(!v&&i!==3&&!inc[3]?'Needs worker':'Need '+missing(price))+'</small>'
- b.onclick=()=>{if(!afford(price))return;pay(price);r.plots[selected]=v?v+10:i+1;save();kingdom();message(townNames[i]+' '+(v?'upgraded':'built')+' • '+['+18 wood','+12 stone','+8 food','+2 villagers'][i])}
+ let preview=i===3?'+2 beds':!v?['18 wood','12 stone','8 food'][i]:!staff(selected).length?'Unstaffed':output(selected)+' → '+output(selected,staff(selected).length,v+10)+' '+goods[i].toLowerCase()
+ b.innerHTML=(v&&lv>=3?'Fully upgraded':(v?'Upgrade to level '+(lv+1):townNames[i])+' · '+preview)+'<small>'+(v&&lv>=3?'':stockText(price))+'</small>'
+ b.disabled=(v&&lv>=3)||!afford(price)
+ if(b.disabled&&(!v||lv<3))b.innerHTML+='<small>'+('Need '+missing(price))+'</small>'
+ b.onclick=()=>{if(!afford(price))return;pay(price);r.plots[selected]=v?v+10:i+1
+ let worker=staff(-1)[0];if(!v&&i!==3&&worker)worker.job=selected
+ save();kingdom();message(townNames[i]+' '+(v?'upgraded':'built')+' • '+(i===3?'+2 beds':staff(selected).length?output(selected)+' '+goods[i].toLowerCase()+' per harvest':'Assign a worker to start production.'))}
  $('plans').append(b)
  }
  if(v){
  let b=document.createElement('button');b.textContent='Demolish • no refund'
- b.disabled=(k===3&&inc[3]<lv*2)||(k<3&&inc[k]===lv*[18,12,8][k])
- b.onclick=()=>{if(confirm('Remove this building?')){r.plots[selected]=0;save();kingdom()}};$('plans').append(b)
+ b.disabled=k===3?beds().length-lv*2<pop:r.plots.filter(q=>q%10===k+1).length===1
+ if(b.disabled)b.textContent=k===3?'Housing needed':'Last producer'
+ b.onclick=()=>{if(confirm('Remove this building?')){let old=selected;r.plots[old]=0;for(let p of r.people){if(p.job===old)p.job=-1;if(p.home===old)p.home=vacant()[0]}
+ save();kingdom()}};$('plans').append(b)
  }
  if(r.stock[2]<15&&r.meal){r.meal=false;save()}
  $('meal').textContent=r.meal?'Rations on • +20% HP':'Pack rations • 15 food'
@@ -938,8 +1053,8 @@ function step(dt){
  }
  units=units.filter(a=>a.h>0);fx=fx.filter(f=>f.end>t)
  if(!units.some(a=>a.red)||gate<=0||t>120+depth*110){
- let win=gate>0&&t<=120+depth*110,gain=Math.floor(kills*.7)+(win?35:8);mode=2;$('bridge').hidden=$('release').hidden=true;s.m+=gain;yieldGoods(1)
- $('title').textContent=win?'Gate secured':gate<=0?'Gate breached':'Overrun';$('loot').textContent=(kills*48)+' orcs defeated · +'+gain+' gold • Harvest +'+rates().slice(0,3).map((v,i)=>v+frontierYield()[i]).join(' / ')+' wood, stone, food'
+ let win=gate>0&&t<=120+depth*110,gain=Math.floor(kills*.7)+(win?35:8);mode=2;$('bridge').hidden=$('release').hidden=true;s.m+=gain;let collected=yieldGoods(1)
+ $('title').textContent=win?'Gate secured':gate<=0?'Gate breached':'Overrun';$('loot').textContent=(kills*48)+' orcs defeated · +'+gain+' gold • Harvest '+collected
  $('next').textContent=win?'Next wave':'Regroup';$('end').hidden=false
  hud()
  if(win){
